@@ -32,6 +32,12 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    // the editing page moved from /youtube-video-editing/ to /edit; keep old
+    // links (outreach emails, referrals, search results) working, permanently
+    if (url.pathname === '/youtube-video-editing' || url.pathname === '/youtube-video-editing/') {
+      return Response.redirect(new URL('/edit' + url.search, url).toString(), 301);
+    }
+
     // /noor -> /noor/ so the relative links inside it resolve correctly
     if (url.pathname === '/noor') {
       return Response.redirect(new URL('/noor/', url).toString(), 301);

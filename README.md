@@ -4,7 +4,7 @@ Live at **https://tayyabkhan.com** (and `www`). Static HTML — no build step, n
 
     /                          home
     /about/                    the person
-    /youtube-video-editing/    client work
+    /edit                      client work (edit.html; old /youtube-video-editing/ 301s here)
     /photography/              41 street photographs
     /youtube/                  his own channel
     /contact/                  the form
