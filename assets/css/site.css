@@ -248,9 +248,13 @@ h1{font-size:28px; font-weight:700; color:var(--ink); letter-spacing:-.7px; line
 .work + .work{margin-top:2.25rem}
 /* the case study link card on the editing page */
 .case{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1.4rem; align-items:center; text-decoration:none}
-.case .t{aspect-ratio:16/9; overflow:hidden; border-radius:2px; background:var(--raise)}
+.case .t{aspect-ratio:16/9; overflow:hidden; border-radius:2px; background:var(--raise); position:relative}
+/* a reel of the pieces inside the case study, played over the photo on hover
+   (or while on screen, on phones) */
+.case .reel{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .35s ease}
+.case.playing .reel{opacity:1}
 .case .t img{width:100%; height:100%; object-fit:cover; transition:transform .6s cubic-bezier(.2,.7,.3,1)}
-.case:hover .t img{transform:scale(1.03)}
+
 .case .k{font-size:11px; letter-spacing:1.2px; text-transform:uppercase; color:var(--faint)}
 .case h3{font-size:18px; font-weight:500; margin:.45rem 0 .4rem; color:var(--ink); transition:text-shadow .3s}
 .case h3 span{display:inline-block; transition:transform .3s cubic-bezier(.2,.7,.3,1)}

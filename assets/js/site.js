@@ -254,6 +254,36 @@
       });
     });
 
+    /* ---- case study card: hover plays a reel of what's inside ----
+       with a mouse it plays while hovered and rewinds on leave; on a phone,
+       where nothing hovers, it plays while most of the card is on screen. */
+    var cases = Array.prototype.slice.call(document.querySelectorAll('.case'));
+    var stillPref = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    cases.forEach(function (card) {
+      var v = card.querySelector('.reel');
+      if (!v || stillPref) return;
+      var load = function () { if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); } };
+      var start = function () { load(); card.classList.add('playing'); var q = v.play(); if (q && q.catch) q.catch(function () {}); };
+      var stop = function () { card.classList.remove('playing'); v.pause(); };
+      var hovers = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (hovers) {
+        card.addEventListener('pointerenter', start);
+        card.addEventListener('focus', start);
+        card.addEventListener('pointerleave', function () { stop(); setTimeout(function () { if (!card.classList.contains('playing')) v.currentTime = 0; }, 400); });
+        card.addEventListener('blur', stop);
+      } else {
+        var check = function () {
+          var r = card.getBoundingClientRect(), vh = window.innerHeight;
+          var seen = r.height > 0 && Math.min(r.bottom, vh) - Math.max(r.top, 0) > r.height * 0.6;
+          if (seen && !card.classList.contains('playing')) start();
+          else if (!seen && card.classList.contains('playing')) stop();
+        };
+        window.addEventListener('scroll', check, { passive: true });
+        window.addEventListener('resize', check);
+        check();
+      }
+    });
+
     /* ---- photography lightbox ---- */
     var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
     if (shots.length) {
