@@ -47,6 +47,112 @@
       setInterval(tick, 15000);
     }
 
+    /* ---- the flower keeps lahore's hours ----
+       it opens over the hour after sunrise, turns with the sun all day, closes over
+       the hour before sunset and swings back east overnight, which is what a young
+       sunflower does. the first time you arrive it plays the day so far. hover and
+       it turns to look at you. 86 pictures: 0-30 opening, 30-47 turning, 47-77
+       closing, 77-85 night. */
+    var flower = document.querySelector('.flower');
+    if (flower) {
+      var N = 86, FACING = 38, at = 0, run, moving = false, held = false;
+      var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var stage = function () {
+        var now = new Date(), day = Math.floor((now - Date.UTC(now.getUTCFullYear(), 0, 0)) / 864e5), rad = Math.PI / 180;
+        var tilt = -23.44 * Math.cos(rad * 360 / 365 * (day + 10)), b = rad * 360 / 364 * (day - 81);
+        var off = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b);          // sundial minutes
+        var noon = 12 + (4 * (75 - 74.34) - off) / 60;                                       // lahore, utc+5
+        var half = Math.acos((Math.sin(rad * -.83) - Math.sin(rad * 31.55) * Math.sin(rad * tilt)) / (Math.cos(rad * 31.55) * Math.cos(rad * tilt))) / rad / 15;
+        var rise = noon - half, set = noon + half, h = (now.getUTCHours() + 5 + now.getUTCMinutes() / 60) % 24;
+        return Math.round(
+          h >= rise && h < rise + 1 ? 30 * (h - rise) :
+          h >= rise + 1 && h < set - 1 ? 30 + 17 * (h - rise - 1) / (set - rise - 2) :
+          h >= set - 1 && h < set ? 47 + 30 * (h - set + 1) :
+          77 + 9 * ((h - set + 24) % 24) / (24 - set + rise)) % N;
+      };
+      var put = function (f) {
+        at = f; f = ((Math.round(f) % N) + N) % N;
+        flower.style.setProperty('--fx', (f % 11) * 10 + '%');
+        flower.style.setProperty('--fy', Math.floor(f / 11) / 7 * 100 + '%');
+      };
+      var go = function (to, ms) {                       // through every picture in between
+        cancelAnimationFrame(run);
+        var from = at, t0;
+        if (calm || to === from) { moving = false; return put(to); }
+        moving = true;
+        run = requestAnimationFrame(function step(t) {
+          t0 = t0 || t; var k = Math.min(1, (t - t0) / ms);
+          put(from + (to - from) * (k < .5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k)));
+          if (k < 1) run = requestAnimationFrame(step); else { moving = false; put(((to % N) + N) % N); }
+        });
+      };
+      var turn = function (to) {                         // the short way round the clock
+        var here = Math.round(at), d = ((to - here) % N + N * 1.5) % N - N / 2;
+        go(here + d, 320 + Math.abs(d) * 16);
+      };
+
+      /* the breeze. it bends the picture: the head sways on its stem and each petal moves
+         a little on its own, more towards the tip, with a stronger breath now and then. */
+      var wake = function (im) {
+        var cv = document.createElement('canvas'), g = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
+        if (!g) return;
+        var pr = g.createProgram(), add = function (type, src) { var s = g.createShader(type); g.shaderSource(s, src); g.compileShader(s); g.attachShader(pr, s); };
+        add(g.VERTEX_SHADER, 'attribute vec2 a;varying vec2 p;void main(){p=a;gl_Position=vec4(a,0.,1.);}');
+        add(g.FRAGMENT_SHADER, 'precision highp float;varying vec2 p;uniform sampler2D s;uniform vec2 c0,c1;uniform float t,m;' +
+          'vec4 pic(vec2 q,vec2 c){vec2 u=vec2(q.x,-q.y)*.5+.5;if(min(u.x,u.y)<.004||max(u.x,u.y)>.996)return vec4(0.);return texture2D(s,(c+u)/vec2(11.,8.));}' +
+          'void main(){' +
+          'float k=1.5*(.62+.38*sin(t*.31)*sin(t*.173+1.)+.45*pow(max(0.,sin(t*.23+.6)),8.));' +
+          'vec2 q=p*1.07-k*vec2(.013*sin(t*.61)+.006*sin(t*1.37+2.),.007*sin(t*.83+1.));' +
+          'float r=length(q),a=atan(q.y,q.x),w=k*smoothstep(.32,1.05,r)*(.65+.35*sin(t*.9-q.x*1.6));' +
+          'float d=k*(.021*sin(t*.61+.5)+.010*sin(t*1.13))+w*(.030*sin(a*3.+t*1.25)+.022*sin(a*7.-t*1.9+r*3.)+.012*sin(a*13.+t*2.9));' +
+          'q=mat2(cos(d),sin(d),-sin(d),cos(d))*q*(1.+w*(.026*sin(a*5.+t*1.55)+.015*sin(a*11.-t*2.35)));' +
+          'gl_FragColor=mix(pic(q,c0),pic(q,c1),m);}');
+        g.linkProgram(pr);
+        if (!g.getProgramParameter(pr, g.LINK_STATUS)) return;
+        g.useProgram(pr);
+        g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
+        g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
+        var a = g.getAttribLocation(pr, 'a'); g.enableVertexAttribArray(a); g.vertexAttribPointer(a, 2, g.FLOAT, false, 0, 0);
+        g.bindTexture(g.TEXTURE_2D, g.createTexture());
+        g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+        g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im);
+        [g.TEXTURE_WRAP_S, g.TEXTURE_WRAP_T].forEach(function (x) { g.texParameteri(g.TEXTURE_2D, x, g.CLAMP_TO_EDGE); });
+        [g.TEXTURE_MIN_FILTER, g.TEXTURE_MAG_FILTER].forEach(function (x) { g.texParameteri(g.TEXTURE_2D, x, g.LINEAR); });
+        g.clearColor(0, 0, 0, 0);
+        var u = {}; ['t', 'm', 'c0', 'c1'].forEach(function (x) { u[x] = g.getUniformLocation(pr, x); });
+        var last = 0, seen = true, lost = false;
+        var draw = function (now) {
+          var W = Math.round(cv.clientWidth * Math.min(2.5, Math.max(2, window.devicePixelRatio || 1)));
+          if (W && cv.width !== W) { cv.width = cv.height = W; g.viewport(0, 0, W, W); }
+          var f = ((at % N) + N) % N, i = Math.floor(f), j = (i + 1) % N;
+          g.uniform2f(u.c0, i % 11, Math.floor(i / 11)); g.uniform2f(u.c1, j % 11, Math.floor(j / 11));
+          g.uniform1f(u.m, f - i); g.uniform1f(u.t, now / 1000 % 3600 + 40);
+          g.clear(g.COLOR_BUFFER_BIT); g.drawArrays(g.TRIANGLES, 0, 3);
+        };
+        cv.addEventListener('webglcontextlost', function () { lost = true; flower.classList.remove('live'); cv.remove(); });
+        if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }).observe(flower);
+        flower.appendChild(cv); draw(performance.now()); flower.classList.add('live');
+        requestAnimationFrame(function loop(now) {
+          if (lost) return;
+          if (seen && (moving || now - last > 30)) { last = now; draw(now); }      // 30 a second is plenty for a breeze
+          requestAnimationFrame(loop);
+        });
+      };
+
+      var been = true, mark = flower.parentNode, sheet = new Image();
+      try { been = sessionStorage.getItem('bloomed'); sessionStorage.setItem('bloomed', '1'); } catch (e) {}
+      put(been || calm ? stage() : 0);
+      sheet.onload = function () {
+        if (!calm) wake(sheet);
+        if (!been && !calm) setTimeout(function () { var s = stage(); if (!held) go(s, 600 + s * 24); }, 500);
+      };
+      sheet.src = '/assets/img/sun-day.webp';
+      mark.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { held = true; turn(FACING); } });
+      mark.addEventListener('pointerleave', function () { if (held) { held = false; turn(stage()); } });
+      setInterval(function () { if (!held && !moving) turn(stage()); }, 60000);
+    }
+
     /* ---- live subscriber count ---- */
     var subs = document.getElementById('subs');
     if (subs) {
@@ -343,6 +449,7 @@
           if (!r.ok) throw new Error();
           form.reset();
           msg.textContent = 'got it. i’ll reply in a couple of days — sooner if the coffee works.';
+          document.dispatchEvent(new Event('letter'));   // the one by the mailbox would like to know
         }).catch(function () {
           msg.innerHTML = 'that didn’t send. email me at ' +
             '<a href="mailto:tayyabkhanwork@gmail.com">tayyabkhanwork@gmail.com</a>.';

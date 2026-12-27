@@ -18,7 +18,6 @@
   --mail:#ff3b30;
   --live:#ff3b30;
   --green:#1a9e4b;
-  --sun:#f0b90b; --sun-deep:#d19405; --sun-core:#5f4218; --sun-ink:#1a1a1a;
   --pop:#c0392b;
   --col:46rem;
   --pad:clamp(1.25rem,5vw,2rem);
@@ -105,46 +104,18 @@ section{padding-block:clamp(2rem,5.5vw,3.25rem)}
 .site-head{display:flex; align-items:center; gap:.7rem; padding-top:1.4rem; padding-bottom:clamp(2.5rem,7vw,4rem)}
 .mark{display:flex; align-items:center; gap:.55rem; text-decoration:none; color:var(--ink)}
 .mark{line-height:0}
-.flower{
-  position:relative; display:block; width:42px; height:42px;
-  transition:transform .8s cubic-bezier(.22,.68,.28,1);
+/* a sunflower that keeps lahore's hours: 86 pictures of one flower in a single image,
+   11 across and 8 down. site.js picks the picture for the time of day and moves it in a
+   light breeze on a canvas; ::before is the plain picture, for when it can't.
+   it is drawn bigger than the 42px it takes up, so nothing in the header moves. */
+.flower{position:relative; display:block; width:64px; height:64px; margin:-11px -11px -11px -6px}
+.flower::before{
+  content:""; position:absolute; inset:3.3%;
+  background:url("../img/sun-day.webp") var(--fx,50%) var(--fy,42.86%) / 1100% 800% no-repeat;
 }
-.flower span{
-  position:absolute; inset:0;
-  -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
-  -webkit-mask-position:center;  mask-position:center;
-  -webkit-mask-size:contain;     mask-size:contain;
-}
-/* the outlines: take the page's ink colour, so they invert with the theme */
-.flower .line{
-  background:currentColor;
-  -webkit-mask-image:url("../img/sun-line.png"); mask-image:url("../img/sun-line.png");
-}
-/* the colour underneath, revealed from the centre outwards on hover */
-.flower .fill{
-  background:radial-gradient(circle at 50% 50%,
-    var(--sun-core) 0 19%, var(--sun) 22%, var(--sun) 62%, var(--sun-deep) 100%);
-  -webkit-mask-image:url("../img/sun-solid.png"); mask-image:url("../img/sun-solid.png");
-  clip-path:circle(0% at 50% 50%);
-  transition:clip-path .75s cubic-bezier(.22,.68,.28,1);
-}
-/* The outline uses currentColor, so in dark mode it turns near-white --
-   which looks wrong sitting on top of yellow petals. This second outline is
-   the illustration's own ink, revealed by the same expanding circle as the
-   fill, so the drawn look matches light mode exactly wherever the colour has
-   reached. Outside the circle the theme-coloured outline still shows. */
-.flower .line.inked{
-  background:var(--sun-ink);
-  clip-path:circle(0% at 50% 50%);
-  transition:clip-path .75s cubic-bezier(.22,.68,.28,1);
-}
-.mark:hover .fill,.mark:focus-visible .fill,
-.mark:hover .line.inked,.mark:focus-visible .line.inked{clip-path:circle(72% at 50% 50%)}
-.mark:hover .flower,.mark:focus-visible .flower{transform:rotate(31deg)}
-@media (max-width:600px){.flower{width:36px; height:36px}}
-@media (prefers-reduced-motion:reduce){
-  .flower,.flower .fill{transition:none}
-}
+.flower canvas{position:absolute; inset:0; width:100%; height:100%}
+.flower.live::before{display:none}
+@media (max-width:600px){.flower{width:56px; height:56px; margin:-10px -10px -10px -5px}}
 .head-right{margin-left:auto; display:flex; align-items:center; gap:1.25rem}
 .clock{font-size:12px; font-weight:400; text-align:right; line-height:1.45; color:var(--faint)}
 .clock .dot{display:inline-block; width:6px; height:6px; border-radius:50%;
@@ -547,3 +518,11 @@ figcaption{font-size:11px; color:var(--faint); margin-top:.5rem}
 
   #lb .ctl{min-width:44px; min-height:44px; padding:1rem}
 }
+
+/* ---------- a small tayyab on the other footers (guy.js) ---------- */
+.fable[data-scene] .pin{transform-origin:50% 100%}
+.fable .red{opacity:1}
+.fable .clip{transition:opacity .25s ease}
+.fable .burst{color:var(--ink); opacity:1; transition:none}
+.fable .rec{opacity:1; transition:none; animation:blink 1.6s ease-in-out infinite}
+.fable .rec[style*="opacity: 0"]{animation:none}
