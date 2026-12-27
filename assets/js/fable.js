@@ -345,15 +345,17 @@ window.SPRITES = (function () {
         var sv = hare.querySelector('svg');
         if (sv) sv.style.transform = flying;
       }
-      requestAnimationFrame(step);
     }
+    // one loop, and only this one. step() must never book its own next frame:
+    // the timer below calls it too, and every call would start another loop.
+    function loop(now) { step(now); requestAnimationFrame(loop); }
 
     paint();
     if (!still) {
-      requestAnimationFrame(step);
+      requestAnimationFrame(loop);
       // rAF is frozen while the document is hidden; movement is derived from
       // elapsed time rather than frame counts, so this floor keeps it honest.
-      setInterval(function () { step(performance.now()); }, 250);
+      setInterval(function () { if (document.hidden) step(performance.now()); }, 250);
     }
     window.addEventListener('resize', paint);
   });
