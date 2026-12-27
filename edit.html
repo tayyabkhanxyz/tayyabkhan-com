@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Video editing — Tayyab Khan</title>
 <meta name="description" content="Long-form YouTube editing for creators who show their face.">
@@ -15,225 +16,144 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tayyabkhan.com/assets/img/og.jpg">
 <link rel="canonical" href="https://tayyabkhan.com/edit">
-<link rel="icon" href="/assets/img/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="icon" href="/assets/img/favicon.png?v=361dd19d" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=96021b54">
 <link rel="alternate icon" href="/favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=80a68931">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=8f62f6a9">
+<script>try{var t=sessionStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
-<body>
+<body class="edit">
 <div id="grain" aria-hidden="true"></div>
 <div id="grain-c" aria-hidden="true"></div>
 
 <div class="wrap">
   <header class="site-head">
-    <a class="mark" href="/" aria-label="Tayyab Khan — home"><span class="flower" aria-hidden="true"></span></a>
-    <div class="head-right">
-      <p class="clock" id="clock"><b>—— lhe</b>lahore</p>
-      <button class="tog" aria-label="switch theme" aria-pressed="false">
-        <svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.6v2.6M12 19.8v2.6M1.6 12h2.6M19.8 12h2.6M4.6 4.6l1.9 1.9M17.5 17.5l1.9 1.9M19.4 4.6l-1.9 1.9M6.5 17.5l-1.9 1.9"/></svg>
-        <svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.7 8.7 0 0 1 9.4 3.8a8.7 8.7 0 1 0 10.8 10.8Z"/></svg>
-      </button>
-    </div>
-  </header>
-  <h1 class="sr-only">YouTube video editing by Tayyab Khan</h1>
-  <nav class="site-nav" style="padding-bottom:clamp(2rem,6vw,3rem);margin-top:-1.5rem">
+    <a class="mark" href="/" aria-label="Tayyab Khan, home"><span class="flower" aria-hidden="true"></span><b>tayyab khan</b></a>
+    <nav class="site-nav" aria-label="pages">
       <a href="/edit" aria-current="page">video editing</a>
       <a href="/photography/">photography</a>
       <a href="/youtube/">my videos</a>
       <a href="/about/">about</a>
       <a href="/contact/">contact</a>
-  </nav>
-
-
-
-
-
-
-  <section>
-    <span class="label">selected work</span>
-    <div class="work">
-      <a class="ch-head" href="https://www.youtube.com/@JeremiahPeoples" target="_blank" rel="noopener">
-        <span class="n">jeremiah peoples</span><span class="c">135k subs</span>
-      </a>
-      <div class="vids">
-        <a class="vid" href="https://youtu.be/AAYy-cgA4Kg" target="_blank" rel="noopener">
-          <div class="t"><img loading="lazy" src="https://img.youtube.com/vi/AAYy-cgA4Kg/hqdefault.jpg" alt="How To Automate Your Morning with Claude"></div>
-          <h3>How To Automate Your Morning with Claude</h3></a>
-        <a class="vid" href="https://youtu.be/AifDIaEIH8A" target="_blank" rel="noopener">
-          <div class="t"><img loading="lazy" src="https://img.youtube.com/vi/AifDIaEIH8A/hqdefault.jpg" alt="Is The MacBook Neo Enough"></div>
-          <h3>Is The MacBook Neo Enough</h3></a>
-        <a class="vid" href="https://youtu.be/Rge70cSxD6o" target="_blank" rel="noopener">
-          <div class="t"><img loading="lazy" src="https://img.youtube.com/vi/Rge70cSxD6o/hqdefault.jpg" alt="How To Build Any App in 10 Minutes"></div>
-          <h3>How To Build Any App in 10 Minutes</h3></a>
-      </div>
+    </nav>
+    <div class="head-right">
+      <p class="clock" id="clock"><b>—— lhe</b>lahore</p>
+      <button class="tog" aria-label="switch theme" aria-pressed="true">
+        <svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.6v2.6M12 19.8v2.6M1.6 12h2.6M19.8 12h2.6M4.6 4.6l1.9 1.9M17.5 17.5l1.9 1.9M19.4 4.6l-1.9 1.9M6.5 17.5l-1.9 1.9"/></svg>
+        <svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.7 8.7 0 0 1 9.4 3.8a8.7 8.7 0 1 0 10.8 10.8Z"/></svg>
+      </button>
     </div>
-    <div class="work">
-      <a class="ch-head" href="https://www.youtube.com/@MilesMochizuki" target="_blank" rel="noopener">
-        <span class="n">miles mochizuki</span><span class="c">76.7k subs</span>
-      </a>
-      <div class="vids">
-        <a class="vid" href="https://youtu.be/OvX9bYmNsbM" target="_blank" rel="noopener">
-          <div class="t"><img loading="lazy" src="https://img.youtube.com/vi/OvX9bYmNsbM/hqdefault.jpg" alt="How I Organize my Life with Notion"></div>
-          <h3>How I Organize my Life with Notion</h3></a>
-        <a class="vid" href="https://youtu.be/wwlfTg4P-UU" target="_blank" rel="noopener">
-          <div class="t"><img loading="lazy" src="https://img.youtube.com/vi/wwlfTg4P-UU/hqdefault.jpg" alt="How to Organize Your Life with Apple Calendar"></div>
-          <h3>How to Organize Your Life with Apple Calendar</h3></a>
-        <a class="vid" href="https://youtu.be/vAc0BzwzRFU" target="_blank" rel="noopener">
-          <div class="t"><img loading="lazy" src="https://img.youtube.com/vi/vAc0BzwzRFU/hqdefault.jpg" alt="How to Plan Your Day in 10 Minutes"></div>
-          <h3>How to Plan Your Day in 10 Minutes</h3></a>
+  </header>
+
+  <main class="wide">
+    <h1 class="sr-only">YouTube video editing by Tayyab Khan</h1>
+      <section class="ch">
+        <div class="tag"><a class="who" href="https://www.youtube.com/@JeremiahPeoples" target="_blank" rel="noopener">jeremiah peoples <small>138k subs</small></a><span class="title" aria-hidden="true"></span></div>
+        <div class="set">
+          <a class="vid" data-yt="AAYy-cgA4Kg" data-title="How To Automate Your Morning with Claude" href="https://youtu.be/AAYy-cgA4Kg" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi_webp/AAYy-cgA4Kg/maxresdefault.webp" alt="How To Automate Your Morning with Claude" width="1280" height="720" loading="lazy"></a>
+          <a class="vid" data-yt="AifDIaEIH8A" data-title="Is The MacBook Neo Enough" href="https://youtu.be/AifDIaEIH8A" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi_webp/AifDIaEIH8A/maxresdefault.webp" alt="Is The MacBook Neo Enough" width="1280" height="720" loading="lazy"></a>
+          <a class="vid" data-yt="Rge70cSxD6o" data-title="How To Build Any App in 10 Minutes" href="https://youtu.be/Rge70cSxD6o" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi_webp/Rge70cSxD6o/maxresdefault.webp" alt="How To Build Any App in 10 Minutes" width="1280" height="720" loading="lazy"></a>
+        </div>
+      </section>
+      <section class="ch">
+        <div class="tag"><a class="who" href="https://www.youtube.com/@MilesMochizuki" target="_blank" rel="noopener">miles mochizuki <small>80.2k subs</small></a><span class="title" aria-hidden="true"></span></div>
+        <div class="set">
+          <a class="vid" data-yt="OvX9bYmNsbM" data-title="How I Organize my Life with Notion" href="https://youtu.be/OvX9bYmNsbM" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi_webp/OvX9bYmNsbM/maxresdefault.webp" alt="How I Organize my Life with Notion" width="1280" height="720" loading="lazy"></a>
+          <a class="vid" data-yt="wwlfTg4P-UU" data-title="How to Organize Your Life with Apple Calendar" href="https://youtu.be/wwlfTg4P-UU" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi_webp/wwlfTg4P-UU/maxresdefault.webp" alt="How to Organize Your Life with Apple Calendar" width="1280" height="720" loading="lazy"></a>
+          <a class="vid" data-yt="vAc0BzwzRFU" data-title="How to Plan Your Day in 10 Minutes" href="https://youtu.be/vAc0BzwzRFU" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi_webp/vAc0BzwzRFU/maxresdefault.webp" alt="How to Plan Your Day in 10 Minutes" width="1280" height="720" loading="lazy"></a>
+        </div>
+      </section>
+      <section class="ch">
+        <div class="tag"><a class="who" href="https://www.youtube.com/@OffshoreAudio" target="_blank" rel="noopener">offshore audio <small>66.9k subs</small></a><span class="title" aria-hidden="true"></span></div>
+        <div class="set">
+          <a class="vid" data-yt="Pu9cQ7xaqG4" data-title="Never Buy Live Sound Gear. Do This Instead." href="https://youtu.be/Pu9cQ7xaqG4" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi_webp/Pu9cQ7xaqG4/maxresdefault.webp" alt="Never Buy Live Sound Gear. Do This Instead." width="1280" height="720" loading="lazy"></a>
+          <a class="vid" data-yt="Nmk6RmnsRQk" data-title="Why You&#x27;re Stuck In Live Sound" href="https://youtu.be/Nmk6RmnsRQk" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi_webp/Nmk6RmnsRQk/maxresdefault.webp" alt="Why You&#x27;re Stuck In Live Sound" width="1280" height="720" loading="lazy"></a>
+          <a class="vid" data-yt="KqptZoKTtTU" data-title="Your Live Mixer&#x27;s Meters Are Lying To You." href="https://youtu.be/KqptZoKTtTU" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi_webp/KqptZoKTtTU/maxresdefault.webp" alt="Your Live Mixer&#x27;s Meters Are Lying To You." width="1280" height="720" loading="lazy"></a>
+        </div>
+      </section>
+      <section class="ch">
+        <div class="tag"><a class="who" href="https://www.youtube.com/@MovementLifestyleHQ" target="_blank" rel="noopener">adam cox <small>2.08k subs</small></a><span class="title" aria-hidden="true"></span></div>
+        <div class="set">
+          <a class="vid" data-yt="XbyAqiTBGZc" data-title="I’m 43 - These are 5 Exercises I Use To Feel 23" href="https://youtu.be/XbyAqiTBGZc" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi_webp/XbyAqiTBGZc/maxresdefault.webp" alt="I’m 43 - These are 5 Exercises I Use To Feel 23" width="1280" height="720" loading="lazy"></a>
+          <a class="vid" data-yt="qjAchC_ONjU" data-title="Strengthen Your Lower Traps For Better Posture" href="https://youtu.be/qjAchC_ONjU" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi_webp/qjAchC_ONjU/maxresdefault.webp" alt="Strengthen Your Lower Traps For Better Posture" width="1280" height="720" loading="lazy"></a>
+          <a class="vid" data-yt="tOYZPW0t9V4" data-title="Fix Hunched Back Posture - For Good" href="https://youtu.be/tOYZPW0t9V4" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi_webp/tOYZPW0t9V4/maxresdefault.webp" alt="Fix Hunched Back Posture - For Good" width="1280" height="720" loading="lazy"></a>
+        </div>
+      </section>
+      <section class="ch">
+        <div class="tag"><a class="who" href="https://www.youtube.com/@Flatlife" target="_blank" rel="noopener">flatlife <small>693k subs</small></a><span class="title" aria-hidden="true"></span></div>
+        <div class="set">
+          <a class="vid" data-yt="Pn_YzCL9SL4" data-title="Evolution of Nintendo Handhelds" href="https://youtu.be/Pn_YzCL9SL4" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi_webp/Pn_YzCL9SL4/maxresdefault.webp" alt="Evolution of Nintendo Handhelds" width="1280" height="720" loading="lazy"></a>
+        </div>
+      </section>
+
+    <section class="part-of">
+      <h2 class="tag">channels i work with</h2>
+      <div class="faces">
+          <a href="https://www.youtube.com/@Flatlife" target="_blank" rel="noopener"><img src="https://yt3.googleusercontent.com/ytc/AIdro_lPXGZG8-1tMZvx6-SV4lMZml-7DgX43D_up-bvetwHyRQ=s240-c-k-c0x00ffffff-no-rj" alt="" width="240" height="240" referrerpolicy="no-referrer"><b>flatlife</b><small>693k subs</small></a>
+          <a href="https://www.youtube.com/@MilesMochizuki" target="_blank" rel="noopener"><img src="https://yt3.googleusercontent.com/kHoBjYl2X-rBEzYidh0GW7PKvFYQBE-f8IJ186XWqVl592PH9E2CMDRRZFm6FxJh7Bbrt2BZZQ=s240-c-k-c0x00ffffff-no-rj" alt="" width="240" height="240" referrerpolicy="no-referrer"><b>miles mochizuki</b><small>80.2k subs</small></a>
+          <a href="https://www.youtube.com/@JeremiahPeoples" target="_blank" rel="noopener"><img src="https://yt3.googleusercontent.com/XMupgWtagBJQ1YAQbyVns1_YrZ2IyQtJ3I2ZeicDdqYNgmVPEYwokmuNfcmccOST9K1DiTbyLQ=s240-c-k-c0x00ffffff-no-rj" alt="" width="240" height="240" referrerpolicy="no-referrer"><b>jeremiah peoples</b><small>138k subs</small></a>
+          <a href="https://www.youtube.com/@OffshoreAudio" target="_blank" rel="noopener"><img src="https://yt3.googleusercontent.com/3-1YVIBvLzIndaFkZ_BOPH2kYBKw0Vd-2xBQbS38Pvw0ZJN3Y9mz1gFdr_uu0_wEneLHLmEBJg=s240-c-k-c0x00ffffff-no-rj" alt="" width="240" height="240" referrerpolicy="no-referrer"><b>offshore audio</b><small>66.9k subs</small></a>
+          <a href="https://www.youtube.com/@andrewcodesmith" target="_blank" rel="noopener"><img src="https://yt3.googleusercontent.com/cpC6mbYz6yqe73qDLsnMCw9JyyAc9kUuNqDSdniapD55sC3E_nXCOff3UMcaRc7YdYH-Qv8koA=s240-c-k-c0x00ffffff-no-rj" alt="" width="240" height="240" referrerpolicy="no-referrer"><b>andrew codesmith</b><small>142k subs</small></a>
+          <a href="https://www.youtube.com/@kedeishabryan" target="_blank" rel="noopener"><img src="https://yt3.googleusercontent.com/jrKi2-WgW3dazzCmfUAjo-N8s8_BFDPamsg_OXXxgqPjuii1phhrfV3IIIwVywDJBGGXcZAs=s240-c-k-c0x00ffffff-no-rj" alt="" width="240" height="240" referrerpolicy="no-referrer"><b>kedeisha bryan</b><small>57.2k subs</small></a>
+          <a href="https://www.youtube.com/@MovementLifestyleHQ" target="_blank" rel="noopener"><img src="https://yt3.googleusercontent.com/ytc/AIdro_mRwnQ5qVk0YLhNfLxPWhTtG-z4UwcJogCVWMwVDXtGu04=s240-c-k-c0x00ffffff-no-rj" alt="" width="240" height="240" referrerpolicy="no-referrer"><b>adam cox</b><small>2.08k subs</small></a>
+          <a href="https://www.youtube.com/@lovebydesign" target="_blank" rel="noopener"><img src="https://yt3.googleusercontent.com/IFQqUUSeYLNvvHOOjR3mJPtnwyUfR2BL5yhlzc6u8EKNeKPhpZMRmDNFPUlMZKv-SNtJRpnZ_kw=s240-c-k-c0x00ffffff-no-rj" alt="" width="240" height="240" referrerpolicy="no-referrer"><b>love by design</b><small>43.7k subs</small></a>
+          <a href="https://www.youtube.com/@agathakang" target="_blank" rel="noopener"><img src="https://yt3.googleusercontent.com/UTzhlwCGbcBqFKPMQGVGfOUU1_Q0pDXedqRt7Jdg0j_mCK-fmWe9a2SrN3kF_CDmDGKT3o3A=s240-c-k-c0x00ffffff-no-rj" alt="" width="240" height="240" referrerpolicy="no-referrer"><b>agatha kang</b><small>89k subs</small></a>
+          <a href="https://www.youtube.com/@WesleyAnna" target="_blank" rel="noopener"><img src="https://yt3.googleusercontent.com/vMS1kYZofPlWyVFg_R1kp416VOWe_mSRfkcWJ1wGmccy1UxipPxXPCGQltcsdHPyL8GhWYKoEA=s240-c-k-c0x00ffffff-no-rj" alt="" width="240" height="240" referrerpolicy="no-referrer"><b>wesley anna</b><small>93.1k subs</small></a>
+          <a href="https://www.youtube.com/@designmorsels" target="_blank" rel="noopener"><img src="https://yt3.googleusercontent.com/b93MD8NhL1sauhouBJ59otAI1wyoZoJKLLKT3ZAgR3yd94BVBZF_SHW0FEETMAiF7LMg8fQiJg=s240-c-k-c0x00ffffff-no-rj" alt="" width="240" height="240" referrerpolicy="no-referrer"><b>design morsels</b><small>13.8k subs</small></a>
       </div>
-    </div>
-    <div class="work">
-      <a class="ch-head" href="https://www.youtube.com/@OffshoreAudio" target="_blank" rel="noopener">
-        <span class="n">offshore audio</span><span class="c">64.5k subs</span>
-      </a>
-      <div class="vids">
-        <a class="vid" href="https://youtu.be/Pu9cQ7xaqG4" target="_blank" rel="noopener">
-          <div class="t"><img loading="lazy" src="https://img.youtube.com/vi/Pu9cQ7xaqG4/hqdefault.jpg" alt="Never Buy Live Sound Gear. Do This Instead."></div>
-          <h3>Never Buy Live Sound Gear. Do This Instead.</h3></a>
-        <a class="vid" href="https://youtu.be/Nmk6RmnsRQk" target="_blank" rel="noopener">
-          <div class="t"><img loading="lazy" src="https://img.youtube.com/vi/Nmk6RmnsRQk/hqdefault.jpg" alt="Why You&#x27;re Stuck In Live Sound"></div>
-          <h3>Why You&#x27;re Stuck In Live Sound</h3></a>
-        <a class="vid" href="https://youtu.be/KqptZoKTtTU" target="_blank" rel="noopener">
-          <div class="t"><img loading="lazy" src="https://img.youtube.com/vi/KqptZoKTtTU/hqdefault.jpg" alt="Your Live Mixer&#x27;s Meters Are Lying To You."></div>
-          <h3>Your Live Mixer&#x27;s Meters Are Lying To You.</h3></a>
-      </div>
-    </div>
-    <div class="work">
-      <a class="ch-head" href="https://www.youtube.com/@MovementLifestyleHQ" target="_blank" rel="noopener">
-        <span class="n">adam cox</span><span class="c">1.97k subs</span>
-      </a>
-      <div class="vids">
-        <a class="vid" href="https://youtu.be/XbyAqiTBGZc" target="_blank" rel="noopener">
-          <div class="t"><img loading="lazy" src="https://img.youtube.com/vi/XbyAqiTBGZc/hqdefault.jpg" alt="I’m 43 - These are 5 Exercises I Use To Feel 23"></div>
-          <h3>I’m 43 - These are 5 Exercises I Use To Feel 23</h3></a>
-        <a class="vid" href="https://youtu.be/qjAchC_ONjU" target="_blank" rel="noopener">
-          <div class="t"><img loading="lazy" src="https://img.youtube.com/vi/qjAchC_ONjU/hqdefault.jpg" alt="Standing Up Straight Won&#x27;t Fix Your Posture"></div>
-          <h3>Standing Up Straight Won&#x27;t Fix Your Posture</h3></a>
-        <a class="vid" href="https://youtu.be/tOYZPW0t9V4" target="_blank" rel="noopener">
-          <div class="t"><img loading="lazy" src="https://img.youtube.com/vi/tOYZPW0t9V4/hqdefault.jpg" alt="Fix Hunched Posture For Good"></div>
-          <h3>Fix Hunched Posture For Good</h3></a>
-      </div>
-    </div>
-    <div class="work">
-      <a class="ch-head" href="https://www.youtube.com/@Flatlife" target="_blank" rel="noopener">
-        <span class="n">flatlife</span><span class="c">689k subs</span>
-      </a>
-      <div class="vids">
-        <a class="vid" href="https://youtu.be/Pn_YzCL9SL4" target="_blank" rel="noopener">
-          <div class="t"><img loading="lazy" src="https://img.youtube.com/vi/Pn_YzCL9SL4/hqdefault.jpg" alt="Evolution of Nintendo Handhelds"></div>
-          <h3>Evolution of Nintendo Handhelds</h3></a>
-      </div>
-    </div>
-  </section>
-  <section>
-    <span class="label">case study</span>
-    <a class="case" href="/case-studies/design-morsels/">
-      <div class="t"><img loading="lazy" src="/assets/case-studies/design-morsels/img/card.jpg" alt="Andrea Hundley of Design Morsels"><video class="reel" data-src="/assets/case-studies/design-morsels/reel.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-      <div class="b">
-        <span class="k">interior design on youtube</span>
-        <h3>design morsels <span aria-hidden="true">→</span></h3>
+    </section>
+
+    <section class="part-of">
+      <div class="tag">
+        <p>case study</p>
+        <a class="big" href="/case-studies/design-morsels/">design morsels <i aria-hidden="true">→</i></a>
         <p>her channel didn’t have a look yet, so i made one.</p>
       </div>
-    </a>
-  </section>
-  <section>
-    <span class="label">what they say</span>
-    <div class="reviews">
+      <a class="reel" href="/case-studies/design-morsels/" tabindex="-1" aria-hidden="true"><video data-loop src="/assets/case-studies/design-morsels/reel.mp4?v=a9d9b942" poster="/assets/case-studies/design-morsels/reel-poster.jpg?v=3278a513" muted loop playsinline preload="metadata"></video></a>
+    </section>
 
-      <figure class="rev">
-        <div class="says"><blockquote>often going above and beyond the vision i had in the first place.</blockquote><p class="live" aria-live="polite"></p></div>
-        <div class="player" data-src="/assets/video/jeremiah.mp4" data-words="/assets/video/jeremiah.words.json" data-name="Jeremiah Peoples">
-          <img loading="lazy" src="/assets/video/jeremiah-poster.jpg" alt="Jeremiah Peoples">
-          <button class="play" type="button" aria-label="Play Jeremiah Peoples' review">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-          </button>
-        </div>
-        <figcaption>jeremiah peoples</figcaption>
-      </figure>
+    <section class="part-of">
+      <h2 class="tag">what they say</h2>
+      <div class="says">
+        <button type="button" class="say" data-film="/assets/video/jeremiah.mp4?v=9de56c31" data-words="/assets/video/jeremiah.words.json?v=cf1fcd7f">
+          <span class="film"><img src="/assets/video/jeremiah-poster.jpg?v=684a5752" alt="" width="720" height="1280" loading="lazy"></span>
+          <span class="q"><span class="quote">“often going above and beyond the vision i had in the first place.”</span><small>jeremiah peoples</small><span class="go"></span></span>
+        </button>
+        <button type="button" class="say" data-film="/assets/video/miles.mp4?v=011ef7f8" data-words="/assets/video/miles.words.json?v=742596da">
+          <span class="film"><img src="/assets/video/miles-poster.jpg?v=5634b2dd" alt="" width="720" height="1280" loading="lazy"></span>
+          <span class="q"><span class="quote">“the very first video he edited for me got over 100,000 views.”</span><small>miles mochizuki</small><span class="go"></span></span>
+        </button>
+        <button type="button" class="say" data-film="/assets/video/andrew.mp4?v=a0ae08af" data-words="/assets/video/andrew.words.json?v=9f889334">
+          <span class="film"><img src="/assets/video/andrew-poster.jpg?v=216dd625" alt="" width="720" height="1280" loading="lazy"></span>
+          <span class="q"><span class="quote">“he frees up so much space in my head, so i can focus on making better videos.”</span><small>andrew graham, offshore audio</small><span class="go"></span></span>
+        </button>
+      </div>
+    </section>
 
-      <figure class="rev">
-        <div class="says"><blockquote>the very first video he edited for me got over 100,000 views.</blockquote><p class="live" aria-live="polite"></p></div>
-        <div class="player" data-src="/assets/video/miles.mp4" data-words="/assets/video/miles.words.json" data-name="Miles Mochizuki">
-          <img loading="lazy" src="/assets/video/miles-poster.jpg" alt="Miles Mochizuki">
-          <button class="play" type="button" aria-label="Play Miles Mochizuki's review">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-          </button>
-        </div>
-        <figcaption>miles mochizuki</figcaption>
-      </figure>
+    <section class="part-of">
+      <h2 class="tag">brands worked with</h2>
+      <div class="logos"><img src="/assets/brands/anthropic.svg?v=683aeb3f" alt="anthropic" style="--h:22px"><img src="/assets/brands/openai.png?v=726e1bf2" alt="openai" style="--h:30px"><img src="/assets/brands/logitech.png?v=7b16c13a" alt="logitech" style="--h:28px"><img src="/assets/brands/lenovo.svg?v=28a09584" alt="lenovo" style="--h:18px"><img src="/assets/brands/insta360.png?v=4be932c7" alt="insta360" style="--h:20px"><img src="/assets/brands/notion.png?v=609123d4" alt="notion" style="--h:32px"><img src="/assets/brands/cokestudio.png?v=74a137f1" alt="coke studio" style="--h:62px"></div>
+    </section>
 
-      <figure class="rev">
-        <div class="says"><blockquote>he frees up so much space in my head, so i can focus on making better videos.</blockquote><p class="live" aria-live="polite"></p></div>
-        <div class="player" data-src="/assets/video/andrew.mp4" data-words="/assets/video/andrew.words.json" data-name="Andrew Graham">
-          <img loading="lazy" src="/assets/video/andrew-poster.jpg" alt="Andrew Graham">
-          <button class="play" type="button" aria-label="Play Andrew Graham's review">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-          </button>
-        </div>
-        <figcaption>andrew graham <span>offshore audio</span></figcaption>
-      </figure>
-
-    </div>
-  </section>
-  <section>
-    <span class="label">channels i work with</span>
-      <a class="chan" href="https://www.youtube.com/@Flatlife" target="_blank" rel="noopener"><span class="n">flatlife</span><span class="s">689k subs</span></a>
-      <a class="chan" href="https://www.youtube.com/@MilesMochizuki" target="_blank" rel="noopener"><span class="n">miles mochizuki</span><span class="s">76.7k subs</span></a>
-      <a class="chan" href="https://www.youtube.com/@JeremiahPeoples" target="_blank" rel="noopener"><span class="n">jeremiah peoples</span><span class="s">135k subs</span></a>
-      <a class="chan" href="https://www.youtube.com/@OffshoreAudio" target="_blank" rel="noopener"><span class="n">offshore audio</span><span class="s">64.5k subs</span></a>
-      <a class="chan" href="https://www.youtube.com/@andrewcodesmith" target="_blank" rel="noopener"><span class="n">andrew codesmith</span><span class="s">120k subs</span></a>
-      <a class="chan" href="https://www.youtube.com/@kedeishabryan" target="_blank" rel="noopener"><span class="n">kedeisha bryan</span><span class="s">52.6k subs</span></a>
-      <a class="chan" href="https://www.youtube.com/@MovementLifestyleHQ" target="_blank" rel="noopener"><span class="n">adam cox</span><span class="s">1.97k subs</span></a>
-      <a class="chan" href="https://www.youtube.com/@lovebydesign" target="_blank" rel="noopener"><span class="n">love by design</span><span class="s">43k subs</span></a>
-      <a class="chan" href="https://www.youtube.com/@agathakang" target="_blank" rel="noopener"><span class="n">agatha kang</span><span class="s">87.9k subs</span></a>
-      <a class="chan" href="https://www.youtube.com/@WesleyAnna" target="_blank" rel="noopener"><span class="n">wesley anna</span><span class="s">91k subs</span></a>
-  </section>
-  <section>
-    <span class="label">brands worked with</span>
-    <div class="brands">
-      <img class="b-anthropic" src="/assets/brands/anthropic.svg" alt="Anthropic">
-      <img class="b-openai" src="/assets/brands/openai.png" alt="OpenAI">
-      <img class="b-logitech" src="/assets/brands/logitech.png" alt="Logitech">
-      <img class="b-lenovo" src="/assets/brands/lenovo.svg" alt="Lenovo">
-      <img class="b-insta360" src="/assets/brands/insta360.png" alt="Insta360">
-      <img class="b-notion" src="/assets/brands/notion.png" alt="Notion">
-      <img class="b-cokestudio" src="/assets/brands/cokestudio.png" alt="Coke Studio">
-    </div>
-  </section>
-
-
-  <section class="cta-wrap">
-    <a class="cta" href="/contact/">get in touch</a>
-  </section>
+    <p class="end"><a class="cta" href="/contact/">get in touch</a></p>
+  </main>
 
   <footer class="site-foot">
-    <div class="fable" data-scene="edit" aria-hidden="true"></div>
     <div class="foot-in">
-      <span class="foot-social">
-        <span class="soc">
-          <a href="https://www.instagram.com/tayyabkhan.me" target="_blank" rel="noopener">instagram</a>
-          <a href="https://www.youtube.com/@tayyaabkhan" target="_blank" rel="noopener">youtube</a>
-        </span>
-        <a class="mail" href="mailto:tayyabkhanwork@gmail.com">tayyabkhanwork@gmail.com</a>
+      <span class="soc">
+        <a href="https://www.instagram.com/tayyabkhan.me" target="_blank" rel="noopener">instagram</a>
+        <a href="https://www.youtube.com/@tayyaabkhan" target="_blank" rel="noopener">youtube</a>
       </span>
-      <span class="cup"><svg class="tk cup" width="46" height="41" viewBox="0 0 34 30" fill="none"
-     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path fill="currentColor" d="M6.2 12.6h15.6v8.2c0 2.3-2 3.7-7.8 3.7s-7.8-1.4-7.8-3.7v-8.2Z"/>
-  <path d="M21.8 14.8c2.3-.4 3.5.4 3.5 2.1s-1.2 2.6-3.5 2.3"/>
-  <path class="st" d="M10.6 9.4c.9-1 .9-2.2 0-3.2"/>
-  <path class="st st2" d="M14 8.8c.9-1 .9-2.2 0-3.2"/>
-  <path class="st st3" d="M17.2 9.6c.9-1 .9-2.2 0-3.2"/>
-</svg></span>
+      <a class="mail" href="mailto:tayyabkhanwork@gmail.com">tayyabkhanwork@gmail.com</a>
+      <span class="cup" aria-hidden="true"></span>
     </div>
   </footer>
 </div>
 
-<script src="/assets/js/site.js?v=1de4efdd"></script>
-<script src="/assets/js/guy.js?v=a9420c6c"></script>
+<script src="/assets/js/site.js?v=d10db250"></script>
+<script src="/assets/js/pictures.js?v=93baf837"></script>
 </body>
 </html>

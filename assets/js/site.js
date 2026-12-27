@@ -3,12 +3,26 @@
   'use strict';
 
   var root = document.documentElement;
-  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
 
-  function isDark() {
-    var t = root.getAttribute('data-theme');
-    return t ? t === 'dark' : !matchMedia('(prefers-color-scheme: light)').matches;
-  }
+  /* every page opens dark, whatever the phone or the computer is set to. the button
+     changes it for this visit (the line in each page's head reads it back), and the next one starts dark again */
+  function isDark() { return root.getAttribute('data-theme') !== 'light'; }
+
+  /* ---- film grain ----
+     noise, softened a little so it clumps the way silver does. bright and dark specks,
+     clear in between. one square, made here once; site.css lays it over everything. */
+  (function () {
+    var n = 440, c = document.createElement('canvas'), x = c.getContext('2d'), a = new Float32Array(n * n), i, j, d;
+    if (!x) return;
+    c.width = c.height = n; d = x.createImageData(n, n);
+    for (i = 0; i < n * n; i++) a[i] = Math.random() + Math.random() + Math.random() + Math.random() - 2;
+    for (i = 0; i < n; i++) for (j = 0; j < n; j++) {
+      var u = ((i + n - 1) % n) * n, m = i * n, w = ((i + 1) % n) * n, l = (j + n - 1) % n, r = (j + 1) % n;
+      var v = (a[m + j] * 4 + (a[u + j] + a[w + j] + a[m + l] + a[m + r]) * 2 + a[u + l] + a[u + r] + a[w + l] + a[w + r]) / 16, k = (m + j) * 4;
+      d.data[k] = d.data[k + 1] = d.data[k + 2] = v > 0 ? 255 : 0; d.data[k + 3] = Math.min(255, Math.abs(v) * 230);
+    }
+    x.putImageData(d, 0, 0); root.style.setProperty('--film', 'url(' + c.toDataURL() + ')');
+  })();
 
   document.addEventListener('DOMContentLoaded', function () {
 
@@ -20,7 +34,7 @@
       tog.addEventListener('click', function () {
         var next = isDark() ? 'light' : 'dark';
         root.setAttribute('data-theme', next);
-        try { localStorage.setItem('theme', next); } catch (e) {}
+        try { sessionStorage.setItem('theme', next); } catch (e) {}
         paint();
       });
     }
@@ -28,6 +42,8 @@
     /* ---- lahore, in the corner ---- */
     var clock = document.getElementById('clock');
     if (clock) {
+      clock.innerHTML = '<b><i class="dot"></i><span></span></b><span></span>';    // made once, so the dot keeps its own time
+      var parts = clock.querySelectorAll('span');
       var tick = function () {
         var now = new Date();
         var lhr = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 5 * 3600000);
@@ -41,7 +57,8 @@
           h < 20 ? 'golden hour' :
           h < 23 ? 'actually working now' :
                    'third coffee, bad idea';
-        clock.innerHTML = '<b><i class="dot"></i>' + hhmm + ' LHE</b>' + says;
+        if (parts[0].textContent !== hhmm + ' LHE') parts[0].textContent = hhmm + ' LHE';
+        if (parts[1].textContent !== says) parts[1].textContent = says;
       };
       tick();
       setInterval(tick, 15000);
@@ -147,10 +164,30 @@
         if (!calm) wake(sheet);
         if (!been && !calm) setTimeout(function () { var s = stage(); if (!held) go(s, 600 + s * 24); }, 500);
       };
-      sheet.src = '/assets/img/sun-day.webp';
+      sheet.src = '/assets/img/sun-day.webp?v=50894186';
       mark.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { held = true; turn(FACING); } });
       mark.addEventListener('pointerleave', function () { if (held) { held = false; turn(stage()); } });
       setInterval(function () { if (!held && !moving) turn(stage()); }, 60000);
+    }
+
+    /* ---- the coffee ----
+       same rules as the tortoise and the hare: 2px pixels, ascii maps, the page's own ink.
+       '#' ink, 'f' half, 'e' a quarter. the steam is four frames, css takes turns with them. */
+    var cup = document.querySelector('.cup');
+    if (cup) {
+      var CUP = ['##########...', '#ffffffff###.', '##########..#', '##########..#', '.###########.', '..######.....', '.............', '.##########..'];
+      var px = function (x, y, c) { return '<rect x="' + x + '" y="' + y + '" width="1" height="1"' + (c === 'f' ? ' opacity=".5"' : c === 'e' ? ' opacity=".25"' : '') + '/>'; };
+      var ink = '', f, y;
+      CUP.forEach(function (row, y) { row.split('').forEach(function (c, x) { if (c !== '.') ink += px(x, y + 6, c); }); });
+      for (f = 0; f < 4; f++) {
+        ink += '<g class="steam">';
+        for (y = 0; y < 5; y++) {                          // two wisps, one step up every frame, thinner as they go
+          ink += px(2 + [0, 0, 1, 1][(y + f) % 4], y, y > 2 ? '#' : y ? 'f' : 'e');
+          if (y) ink += px(6 + [0, 0, 1, 1][(y + f + 2) % 4], y, y > 3 ? '#' : y > 1 ? 'f' : 'e');
+        }
+        ink += '</g>';
+      }
+      cup.innerHTML = '<svg viewBox="0 0 13 14" width="26" height="28" shape-rendering="crispEdges" fill="currentColor">' + ink + '</svg>';
     }
 
     /* ---- live subscriber count ---- */
@@ -215,229 +252,19 @@
       setInterval(tickAge, 1000);
     }
 
-    /* ---- client reviews ----
-       Native controls give Safari's picture-in-picture and fullscreen buttons,
-       and fullscreen letterboxes a 9:16 clip badly. So the player is built
-       here instead, and the captions are parsed and rendered into the quote
-       slot rather than burned over the speaker's face. */
-    var esc = function (t) {
-      return t.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; });
-    };
-
-    // one line of transcript, every word wrapped so it can light up on cue.
-    // whole words arrive from the data now, punctuation included.
-    var buildLine = function (line) {
-      return line.w.map(function (word, i) {
-        var w = word.w;
-        var num = /\d/.test(w) ? ' num' : '';
-        return (i ? ' ' : '') + '<w class="' + num.trim() + '" data-t="' + word.t + '">' + esc(w) + '</w>';
-      }).join('');
-    };
-
-    // renamed from `clock`: it shared a function scope with the header
-    // clock element above, and overwrote it -- which froze the clock.
-    var fmtTime = function (n) {
-      if (!isFinite(n)) return '0:00';
-      var m = Math.floor(n / 60), s = Math.floor(n % 60);
-      return m + ':' + String(s).padStart(2, '0');
-    };
-
-    var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
-    var PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg>';
-
-    document.querySelectorAll('.player').forEach(function (box) {
-      var card = box.closest('.rev');
-      var live = card && card.querySelector('.live');
-
-      box.addEventListener('click', function (e) {
-        var v = box.querySelector('video');
-
-        if (!v) {
-          v = document.createElement('video');
-          v.src = box.dataset.src;
-          v.playsInline = true;
-          v.preload = 'metadata';
-          v.disablePictureInPicture = true;
-          v.setAttribute('controlslist', 'nodownload nofullscreen noremoteplayback');
-
-          // stop anything else that is already running
-          document.querySelectorAll('.player video').forEach(function (o) { o.pause(); });
-          document.querySelectorAll('.rev').forEach(function (r) { r.classList.remove('playing'); });
-
-          box.innerHTML = '';
-          box.appendChild(v);
-
-          var ctl = document.createElement('div');
-          ctl.className = 'vctl';
-          ctl.innerHTML = '<button class="pp" type="button" aria-label="Pause">' + PAUSE +
-                          '</button><div class="bar"><i></i></div><span class="vtime">0:00</span>';
-          box.appendChild(ctl);
-
-          var fill = ctl.querySelector('.bar i');
-          var bar = ctl.querySelector('.bar');
-          var pp = ctl.querySelector('.pp');
-          var time = ctl.querySelector('.vtime');
-
-          ctl.addEventListener('click', function (ev) { ev.stopPropagation(); });
-          pp.addEventListener('click', function () { v.paused ? v.play() : v.pause(); });
-          bar.addEventListener('click', function (ev) {
-            var r = bar.getBoundingClientRect();
-            if (v.duration) v.currentTime = ((ev.clientX - r.left) / r.width) * v.duration;
-          });
-
-          v.addEventListener('play', function () {
-            pp.innerHTML = PAUSE; pp.setAttribute('aria-label', 'Pause');
-            box.classList.remove('paused'); if (card) card.classList.add('playing');
-          });
-          v.addEventListener('pause', function () {
-            pp.innerHTML = PLAY; pp.setAttribute('aria-label', 'Play');
-            box.classList.add('paused');
-          });
-          v.addEventListener('ended', function () {
-            stopLoop();
-            if (card) card.classList.remove('playing');
-            if (live) live.innerHTML = '';
-          });
-
-          var cues = [];
-          if (box.dataset.words) {
-            fetch(box.dataset.words).then(function (r) { return r.ok ? r.json() : []; })
-              .then(function (d) { cues = d || []; }).catch(function () {});
-          }
-
-          var shown = -1;
-          var raf = null;
-          // timeupdate only fires about 4x a second, so a word could land up to
-          // ~260ms late. Drive it from the frame loop instead.
-          var LEAD = 0.05;   // seconds of head start, covers render + paint
-
-          var paint = function () {
-            if (v.duration) {
-              fill.style.width = (v.currentTime / v.duration) * 100 + '%';
-              time.textContent = fmtTime(v.currentTime);
-            }
-            if (live && cues.length) {
-              var at = v.currentTime + LEAD;
-              var i = cues.findIndex(function (c) { return at >= c.a && at < c.b; });
-              if (i < 0 && shown >= 0 && at > cues[shown].b) i = shown;   // hold the last line
-              if (i !== shown) {
-                shown = i;
-                live.innerHTML = i < 0 ? '' : buildLine(cues[i]);
-              }
-              if (i >= 0) {
-                live.querySelectorAll('w').forEach(function (el) {
-                  var said = at >= parseFloat(el.dataset.t);
-                  if (said !== el.classList.contains('said')) el.classList.toggle('said', said);
-                });
-              }
-            }
-            if (!v.paused && !v.ended) raf = requestAnimationFrame(paint);
-            else { clearInterval(tick); tick = null; }
-          };
-
-          // rAF is smooth but stops dead whenever the document is hidden, and a
-          // frozen caption is worse than a late one. A timer runs alongside it
-          // as a floor; paint() is idempotent so running twice costs nothing.
-          var tick = null;
-          var startLoop = function () {
-            cancelAnimationFrame(raf); raf = requestAnimationFrame(paint);
-            clearInterval(tick); tick = setInterval(paint, 50);
-          };
-          var stopLoop = function () {
-            cancelAnimationFrame(raf); clearInterval(tick); tick = null; paint();
-          };
-
-          v.addEventListener('play', startLoop);
-          v.addEventListener('pause', stopLoop);
-          v.addEventListener('seeked', paint);
-          v.addEventListener('timeupdate', function () { if (v.paused) paint(); });
-
-          v.play();
-          return;
-        }
-
-        v.paused ? v.play() : v.pause();
-      });
-    });
-
-    /* ---- case study card: hover plays a reel of what's inside ----
-       with a mouse it plays while hovered and rewinds on leave; on a phone,
-       where nothing hovers, it plays while most of the card is on screen. */
-    var cases = Array.prototype.slice.call(document.querySelectorAll('.case'));
-    var stillPref = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    cases.forEach(function (card) {
-      var v = card.querySelector('.reel');
-      if (!v || stillPref) return;
-      var load = function () { if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); } };
-      var start = function () { load(); card.classList.add('playing'); var q = v.play(); if (q && q.catch) q.catch(function () {}); };
-      var stop = function () { card.classList.remove('playing'); v.pause(); };
-      var hovers = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      if (hovers) {
-        card.addEventListener('pointerenter', start);
-        card.addEventListener('focus', start);
-        card.addEventListener('pointerleave', function () { stop(); setTimeout(function () { if (!card.classList.contains('playing')) v.currentTime = 0; }, 400); });
-        card.addEventListener('blur', stop);
-      } else {
-        var check = function () {
-          var r = card.getBoundingClientRect(), vh = window.innerHeight;
-          var seen = r.height > 0 && Math.min(r.bottom, vh) - Math.max(r.top, 0) > r.height * 0.6;
-          if (seen && !card.classList.contains('playing')) start();
-          else if (!seen && card.classList.contains('playing')) stop();
-        };
-        window.addEventListener('scroll', check, { passive: true });
-        window.addEventListener('resize', check);
-        check();
-      }
-    });
-
-    /* ---- photography lightbox ---- */
-    var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
-    if (shots.length) {
-      var lb = document.createElement('div');
-      lb.id = 'lb';
-      lb.innerHTML = '<button class="ctl x" aria-label="close">close</button>' +
-                     '<button class="ctl p" aria-label="previous">‹</button><img alt="">' +
-                     '<button class="ctl n" aria-label="next">›</button>';
-      document.body.appendChild(lb);
-      var lbImg = lb.querySelector('img'), at = 0;
-      function show(i) {
-        at = (i + shots.length) % shots.length;
-        lbImg.src = shots[at].getAttribute('data-full');
-        var th = shots[at].querySelector('img'); lbImg.alt = th ? th.alt : '';
-        lb.classList.add('on');
-        document.body.style.overflow = 'hidden';
-      }
-      function hide() { lb.classList.remove('on'); document.body.style.overflow = ''; }
-      shots.forEach(function (s, i) { s.addEventListener('click', function (e) { e.preventDefault(); show(i); }); });
-      lb.querySelector('.x').addEventListener('click', hide);
-      lb.querySelector('.p').addEventListener('click', function (e) { e.stopPropagation(); show(at - 1); });
-      lb.querySelector('.n').addEventListener('click', function (e) { e.stopPropagation(); show(at + 1); });
-      lb.addEventListener('click', function (e) { if (e.target === lb) hide(); });
-
-      // swiping is what a thumb reaches for first, and the arrows are 28px
-      // wide. horizontal beats vertical so a scroll is never read as a swipe.
-      var tx = 0, ty = 0;
-      lb.addEventListener('touchstart', function (e) {
-        tx = e.changedTouches[0].clientX;
-        ty = e.changedTouches[0].clientY;
-      }, { passive: true });
-      lb.addEventListener('touchend', function (e) {
-        var dx = e.changedTouches[0].clientX - tx;
-        var dy = e.changedTouches[0].clientY - ty;
-        if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
-        show(at + (dx < 0 ? 1 : -1));
-      }, { passive: true });
-      document.addEventListener('keydown', function (e) {
-        if (!lb.classList.contains('on')) return;
-        if (e.key === 'Escape') hide();
-        if (e.key === 'ArrowRight') show(at + 1);
-        if (e.key === 'ArrowLeft') show(at - 1);
-      });
-    }
-
     /* ---- contact form ---- */
     var form = document.getElementById('contact');
     if (form) {
+      /* what the server turns down (functions/api/contact.js), said here first, next to the field it is about */
+      var WRONG = {
+        name: function (v) { return v && !v.trim() ? 'just your name.' : ''; },
+        email: function (v) { return v && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim()) ? 'that email doesn’t look finished.' : ''; },
+        message: function (v) { v = v.trim(); return form.elements.message.value && !v ? 'say something first.' : v.length > 5000 ? 'that’s ' + v.length.toLocaleString('en-US') + ' characters. it can take 5,000.' : ''; }
+      };
+      Object.keys(WRONG).forEach(function (k) {
+        var f = form.elements[k], look = function () { f.setCustomValidity(WRONG[k](f.value)); };
+        look(); f.addEventListener('input', look); f.addEventListener('change', look);
+      });
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var msg = form.querySelector('.form-msg'), b = form.querySelector('.submit');

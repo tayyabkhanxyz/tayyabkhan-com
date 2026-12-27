@@ -78,12 +78,54 @@ export default {
     }
 
     // the site itself, plus headers the static server does not set
-    const res = await env.ASSETS.fetch(request);
+    const res = await part(request, await env.ASSETS.fetch(request));
     const out = new Response(res.body, res);
+    // ?v= is the file's own fingerprint (bump-assets.sh), so that address never changes what it
+    // holds and a browser can keep it. pages themselves are still checked every time
+    if (url.searchParams.has('v') && url.pathname.startsWith('/assets/') && (res.ok || res.status === 304))
+      out.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
     for (const [k, v] of Object.entries(SECURITY_HEADERS)) out.headers.set(k, v);
     return out;
   },
 };
+
+/**
+ * "just this bit of the file, please". A browser asks for that to skip around in
+ * a video, and the static server always answers with the whole file, which sends
+ * Chrome back to the beginning. So the bit is cut out here.
+ */
+async function part(request, res) {
+  const want = request.headers.get('Range');
+  if (!want || request.method !== 'GET' || res.status !== 200 || res.headers.get('Content-Encoding')) return res;
+  const m = /^bytes=(\d*)-(\d*)$/.exec(want.trim());
+  if (!m || (!m[1] && !m[2])) return res;                    // several bits at once: the whole file is a fair answer
+  const since = request.headers.get('If-Range');             // they hold an older copy: they need all of it
+  if (since && since !== res.headers.get('ETag')) return res;
+
+  let body = res.body;
+  let size = Number(res.headers.get('Content-Length'));
+  if (!size) { body = await res.arrayBuffer(); size = body.byteLength; }
+
+  const from = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]));      // "-500" is the last 500
+  const to = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+  const headers = new Headers(res.headers);
+  headers.set('Accept-Ranges', 'bytes');
+  if (from > to) {
+    if (body && body.cancel) await body.cancel();
+    headers.set('Content-Range', `bytes */${size}`);
+    headers.set('Content-Length', '0');
+    return new Response(null, { status: 416, headers });
+  }
+
+  // from the very start to the very end is what a video asks for first. that goes straight through
+  if (from > 0 || to < size - 1) {
+    if (!(body instanceof ArrayBuffer)) body = await res.arrayBuffer();
+    body = body.slice(from, to + 1);
+  }
+  headers.set('Content-Range', `bytes ${from}-${to}/${size}`);
+  headers.set('Content-Length', String(to - from + 1));
+  return new Response(body, { status: 206, headers });
+}
 
 function methodNotAllowed(allowed) {
   return new Response(JSON.stringify({ error: 'method not allowed' }), {

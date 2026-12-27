@@ -1,31 +1,38 @@
 #!/bin/sh
-# Re-stamp the css/js links with the current file hashes.
-# Run after editing assets/css/site.css or assets/js/site.js.
+# Stamp every local file link (css, js, pictures, video) with that file's own hash.
+# The worker lets browsers keep stamped files for good, so run this after changing
+# ANY file in assets/, or people who have been here before keep the old one.
 cd "$(dirname "$0")"
 python3 - <<'PY'
-import glob, re, hashlib
-css = hashlib.md5(open('assets/css/site.css','rb').read()).hexdigest()[:8]
-js  = hashlib.md5(open('assets/js/site.js','rb').read()).hexdigest()[:8]
-fab = hashlib.md5(open('assets/js/fable.js','rb').read()).hexdigest()[:8]
-guy = hashlib.md5(open('assets/js/guy.js','rb').read()).hexdigest()[:8]
-vid = hashlib.md5(open('assets/video/profile.mp4','rb').read()).hexdigest()[:8]
-pos = hashlib.md5(open('assets/video/profile-poster.jpg','rb').read()).hexdigest()[:8]
-csc = hashlib.md5(open('assets/css/case-study.css','rb').read()).hexdigest()[:8]
-csj = hashlib.md5(open('assets/js/case-study.js','rb').read()).hexdigest()[:8]
+import glob, hashlib, os, re
+
+seen = {}
+def mark(path):
+    if path not in seen:
+        seen[path] = hashlib.md5(open(path, 'rb').read()).hexdigest()[:8] if os.path.isfile(path) else None
+    return seen[path]
+
+# /assets/... written in a page, a script or a stylesheet. not the full https://tayyabkhan.com/ ones
+LINK = re.compile(r'(?<![\w.])/(assets/[\w./-]+\.(?:css|json|js|mp4|webp|jpg|png|svg))(?![\w])(?:\?v=[a-f0-9]+)?')
+MEDIA = re.compile(r'(?<![\w.])/(assets/[\w./-]+\.(?:json|mp4|webp|jpg|png|svg))(?![\w])(?:\?v=[a-f0-9]+)?')
+NEAR = re.compile(r'(url\("?)\.\./(img/[\w./-]+\.(?:webp|jpg|png|svg))(?:\?v=[a-f0-9]+)?')
+
+missing = []
+def put(m):
+    h = mark(m[1])
+    if not h: missing.append(m[1]); return m[0]
+    return '/%s?v=%s' % (m[1], h)
+def near(m):
+    h = mark('assets/' + m[2])
+    return '%s../%s?v=%s' % (m[1], m[2], h) if h else m[0]
+def write(f, new):
+    if new != open(f).read(): open(f, 'w').write(new)
+
+# scripts and the stylesheet first: their own hash depends on what is written in them
+for f in sorted(glob.glob('assets/js/*.js')): write(f, MEDIA.sub(put, open(f).read()))
+write('assets/css/site.css', NEAR.sub(near, open('assets/css/site.css').read()))
 for f in ['index.html', '404.html', 'edit.html'] + sorted(glob.glob('*/index.html')) + sorted(glob.glob('*/*/index.html')):
-    s = open(f).read()
-    s = re.sub(r'href="/assets/css/site\.css(\?v=[a-f0-9]+)?"', f'href="/assets/css/site.css?v={css}"', s)
-    s = re.sub(r'src="/assets/js/site\.js(\?v=[a-f0-9]+)?"',   f'src="/assets/js/site.js?v={js}"', s)
-    s = re.sub(r'src="/assets/js/fable\.js(\?v=[a-f0-9]+)?"',  f'src="/assets/js/fable.js?v={fab}"', s)
-    s = re.sub(r'src="/assets/js/guy\.js(\?v=[a-f0-9]+)?"',    f'src="/assets/js/guy.js?v={guy}"', s)
-    # the /about square: re-encoded more than once, and a cached copy of an
-    # old cut would otherwise stick around on returning visitors' machines.
-    s = re.sub(r'src="/assets/video/profile\.mp4(\?v=[a-f0-9]+)?"',
-               f'src="/assets/video/profile.mp4?v={vid}"', s)
-    s = re.sub(r'poster="/assets/video/profile-poster\.jpg(\?v=[a-f0-9]+)?"',
-               f'poster="/assets/video/profile-poster.jpg?v={pos}"', s)
-    s = re.sub(r'href="/assets/css/case-study\.css(\?v=[a-f0-9]+)?"', f'href="/assets/css/case-study.css?v={csc}"', s)
-    s = re.sub(r'src="/assets/js/case-study\.js(\?v=[a-f0-9]+)?"',   f'src="/assets/js/case-study.js?v={csj}"', s)
-    open(f,'w').write(s)
-print('stamped css', css, 'js', js, 'fable', fab, 'video', vid, 'case-study', csc, csj)
+    write(f, LINK.sub(put, open(f).read()))
+print('stamped', len([v for v in seen.values() if v]), 'files')
+if missing: print('MISSING:', *sorted(set(missing)))
 PY

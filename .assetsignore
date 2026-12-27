@@ -8,3 +8,4 @@ functions
 bump-assets.sh
 README.md
 tools
+dev-server.py

@@ -15,7 +15,7 @@ Live at **https://tayyabkhan.com** (and `www`). Static HTML — no build step, n
     functions/api/*.js         the two API handlers
     wrangler.jsonc             deploy config + non-secret vars
     .assetsignore              keeps source out of the published site
-    bump-assets.sh             re-stamps css/js cache-busting hashes
+    bump-assets.sh             re-stamps every file link with its hash
 
 ## Deploying
 
@@ -23,8 +23,9 @@ Push to `main`. Cloudflare rebuilds and it's live in about a minute. That's the 
 
     git add -A && git commit -m "..." && git push
 
-**Run `./bump-assets.sh` after editing `site.css` or `site.js`**, before committing. It stamps
-both with a content hash so browsers can't serve a stale copy.
+**Run `./bump-assets.sh` after changing any file in `assets/`**, before committing. It stamps
+every link with that file's content hash, and the worker lets browsers keep stamped files for good,
+so a missed stamp means returning visitors see the old file.
 
 ## How it's wired — read this before changing the plumbing
 

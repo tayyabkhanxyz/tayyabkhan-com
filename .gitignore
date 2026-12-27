@@ -11,3 +11,6 @@ Client review/
 
 # square /about master (12MB) — web version is assets/video/profile.mp4
 Profile Video.mov
+
+# local preview server
+dev-server.py

@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Photography — Tayyab Khan</title>
 <meta name="description" content="Street photographs from the old city of Lahore.">
@@ -15,112 +16,100 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tayyabkhan.com/assets/img/og.jpg">
 <link rel="canonical" href="https://tayyabkhan.com/photography/">
-<link rel="icon" href="/assets/img/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="icon" href="/assets/img/favicon.png?v=361dd19d" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=96021b54">
 <link rel="alternate icon" href="/favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=80a68931">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=8f62f6a9">
+<script>try{var t=sessionStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
-<body>
+<body class="photos">
 <div id="grain" aria-hidden="true"></div>
 <div id="grain-c" aria-hidden="true"></div>
 
 <div class="wrap">
   <header class="site-head">
-    <a class="mark" href="/" aria-label="Tayyab Khan — home"><span class="flower" aria-hidden="true"></span></a>
-    <div class="head-right">
-      <p class="clock" id="clock"><b>—— lhe</b>lahore</p>
-      <button class="tog" aria-label="switch theme" aria-pressed="false">
-        <svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.6v2.6M12 19.8v2.6M1.6 12h2.6M19.8 12h2.6M4.6 4.6l1.9 1.9M17.5 17.5l1.9 1.9M19.4 4.6l-1.9 1.9M6.5 17.5l-1.9 1.9"/></svg>
-        <svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.7 8.7 0 0 1 9.4 3.8a8.7 8.7 0 1 0 10.8 10.8Z"/></svg>
-      </button>
-    </div>
-  </header>
-  <h1 class="sr-only">Photography by Tayyab Khan</h1>
-  <nav class="site-nav" style="padding-bottom:clamp(2rem,6vw,3rem);margin-top:-1.5rem">
+    <a class="mark" href="/" aria-label="Tayyab Khan, home"><span class="flower" aria-hidden="true"></span><b>tayyab khan</b></a>
+    <nav class="site-nav" aria-label="pages">
       <a href="/edit">video editing</a>
       <a href="/photography/" aria-current="page">photography</a>
       <a href="/youtube/">my videos</a>
       <a href="/about/">about</a>
       <a href="/contact/">contact</a>
-  </nav>
-
-
-  <section>
-    <div class="gallery-row">
-      <a class="shot" data-full="/assets/photos/p01.jpg"><img loading="eager" src="/assets/photos/p01-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p02.jpg"><img loading="eager" src="/assets/photos/p02-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p03.jpg"><img loading="eager" src="/assets/photos/p03-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p05.jpg"><img loading="eager" src="/assets/photos/p05-t.jpg" alt="Street photograph, Lahore"></a>
+    </nav>
+    <div class="head-right">
+      <p class="clock" id="clock"><b>—— lhe</b>lahore</p>
+      <button class="tog" aria-label="switch theme" aria-pressed="true">
+        <svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.6v2.6M12 19.8v2.6M1.6 12h2.6M19.8 12h2.6M4.6 4.6l1.9 1.9M17.5 17.5l1.9 1.9M19.4 4.6l-1.9 1.9M6.5 17.5l-1.9 1.9"/></svg>
+        <svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.7 8.7 0 0 1 9.4 3.8a8.7 8.7 0 1 0 10.8 10.8Z"/></svg>
+      </button>
     </div>
+  </header>
 
-    <div class="gallery">
-      <a class="shot" data-full="/assets/photos/p04.jpg"><img loading="eager" src="/assets/photos/p04-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p06.jpg"><img loading="eager" src="/assets/photos/p06-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p07.jpg"><img loading="eager" src="/assets/photos/p07-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p08.jpg"><img loading="eager" src="/assets/photos/p08-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p09.jpg"><img loading="lazy" src="/assets/photos/p09-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p10.jpg"><img loading="lazy" src="/assets/photos/p10-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p11.jpg"><img loading="lazy" src="/assets/photos/p11-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p12.jpg"><img loading="lazy" src="/assets/photos/p12-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p13.jpg"><img loading="lazy" src="/assets/photos/p13-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p14.jpg"><img loading="lazy" src="/assets/photos/p14-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p15.jpg"><img loading="lazy" src="/assets/photos/p15-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p16.jpg"><img loading="lazy" src="/assets/photos/p16-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p17.jpg"><img loading="lazy" src="/assets/photos/p17-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p18.jpg"><img loading="lazy" src="/assets/photos/p18-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p19.jpg"><img loading="lazy" src="/assets/photos/p19-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p20.jpg"><img loading="lazy" src="/assets/photos/p20-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p21.jpg"><img loading="lazy" src="/assets/photos/p21-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p22.jpg"><img loading="lazy" src="/assets/photos/p22-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p23.jpg"><img loading="lazy" src="/assets/photos/p23-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p24.jpg"><img loading="lazy" src="/assets/photos/p24-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p25.jpg"><img loading="lazy" src="/assets/photos/p25-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p26.jpg"><img loading="lazy" src="/assets/photos/p26-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p27.jpg"><img loading="lazy" src="/assets/photos/p27-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p28.jpg"><img loading="lazy" src="/assets/photos/p28-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p29.jpg"><img loading="lazy" src="/assets/photos/p29-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p30.jpg"><img loading="lazy" src="/assets/photos/p30-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p31.jpg"><img loading="lazy" src="/assets/photos/p31-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p32.jpg"><img loading="lazy" src="/assets/photos/p32-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p33.jpg"><img loading="lazy" src="/assets/photos/p33-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p34.jpg"><img loading="lazy" src="/assets/photos/p34-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p35.jpg"><img loading="lazy" src="/assets/photos/p35-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p36.jpg"><img loading="lazy" src="/assets/photos/p36-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p37.jpg"><img loading="lazy" src="/assets/photos/p37-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p38.jpg"><img loading="lazy" src="/assets/photos/p38-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p39.jpg"><img loading="lazy" src="/assets/photos/p39-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p40.jpg"><img loading="lazy" src="/assets/photos/p40-t.jpg" alt="Street photograph, Lahore"></a>
-      <a class="shot" data-full="/assets/photos/p41.jpg"><img loading="lazy" src="/assets/photos/p41-t.jpg" alt="Street photograph, Lahore"></a>
+  <main class="wide">
+    <h1 class="sr-only">Street photography by Tayyab Khan</h1>
+    <div class="wall">
+      <a class="shot" href="/assets/photos/p01.jpg?v=71420081" style="--r:0.6669"><img src="/assets/photos/p01-t.jpg?v=c4485e27" alt="Street photograph, Lahore"></a>
+      <a class="shot" href="/assets/photos/p02.jpg?v=ffa24fa3" style="--r:0.6663"><img src="/assets/photos/p02-t.jpg?v=ccf202f4" alt="Street photograph, Lahore"></a>
+      <a class="shot" href="/assets/photos/p03.jpg?v=6fc43875" style="--r:0.6669"><img src="/assets/photos/p03-t.jpg?v=472cd041" alt="Street photograph, Lahore"></a>
+      <a class="shot" href="/assets/photos/p05.jpg?v=d7206357" style="--r:0.6669"><img src="/assets/photos/p05-t.jpg?v=819102cb" alt="Street photograph, Lahore"></a>
+      <a class="shot" href="/assets/photos/p04.jpg?v=b7ce4257" style="--r:1.7778"><img src="/assets/photos/p04-t.jpg?v=a9a7cf09" alt="Street photograph, Lahore"></a>
+      <a class="shot" href="/assets/photos/p06.jpg?v=4ab06230" style="--r:0.6669"><img src="/assets/photos/p06-t.jpg?v=8b8679e6" alt="Street photograph, Lahore"></a>
+      <a class="shot" href="/assets/photos/p27.jpg?v=e2689893" style="--r:0.6512"><img src="/assets/photos/p27-t.jpg?v=fb593ad6" alt="Street photograph, Lahore"></a>
+      <a class="shot" href="/assets/photos/p07.jpg?v=63a703b8" style="--r:0.6656"><img src="/assets/photos/p07-t.jpg?v=8a47c353" alt="Street photograph, Lahore"></a>
+      <a class="shot" href="/assets/photos/p08.jpg?v=e42953ca" style="--r:0.6669"><img src="/assets/photos/p08-t.jpg?v=b5f0a78c" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p09.jpg?v=da04fb95" style="--r:0.6669"><img src="/assets/photos/p09-t.jpg?v=658ee258" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p10.jpg?v=6602fc49" style="--r:0.6663"><img src="/assets/photos/p10-t.jpg?v=09306b5f" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p11.jpg?v=a402040b" style="--r:0.6663"><img src="/assets/photos/p11-t.jpg?v=bb010f85" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p12.jpg?v=bdaaf252" style="--r:0.6669"><img src="/assets/photos/p12-t.jpg?v=1708542c" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p13.jpg?v=06669d81" style="--r:0.6669"><img src="/assets/photos/p13-t.jpg?v=1d17f294" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p33.jpg?v=d33dfd7c" style="--r:0.6669"><img src="/assets/photos/p33-t.jpg?v=bc5f3bef" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p14.jpg?v=817ddfae" style="--r:0.6669"><img src="/assets/photos/p14-t.jpg?v=76e81ebb" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p15.jpg?v=54314e29" style="--r:0.6663"><img src="/assets/photos/p15-t.jpg?v=fa402678" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p29.jpg?v=9763a921" style="--r:0.6425"><img src="/assets/photos/p29-t.jpg?v=3e509910" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p16.jpg?v=64c6f8b5" style="--r:0.6669"><img src="/assets/photos/p16-t.jpg?v=3e3eeb63" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p17.jpg?v=5cab1dbc" style="--r:0.6669"><img src="/assets/photos/p17-t.jpg?v=f9902f7b" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p35.jpg?v=a760d97e" style="--r:0.6669"><img src="/assets/photos/p35-t.jpg?v=db124d97" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p18.jpg?v=cc6861b7" style="--r:1.5006"><img src="/assets/photos/p18-t.jpg?v=6a1683b9" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p19.jpg?v=fffc9484" style="--r:0.5625"><img src="/assets/photos/p19-t.jpg?v=ebdc8e32" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p20.jpg?v=8ee5ce77" style="--r:0.6669"><img src="/assets/photos/p20-t.jpg?v=1e9b744b" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p21.jpg?v=edb51b0c" style="--r:0.6669"><img src="/assets/photos/p21-t.jpg?v=7fa6ab37" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p34.jpg?v=daa380a4" style="--r:0.6669"><img src="/assets/photos/p34-t.jpg?v=b58b9096" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p22.jpg?v=bb4db1fe" style="--r:0.6663"><img src="/assets/photos/p22-t.jpg?v=f439844e" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p23.jpg?v=d84f6dbf" style="--r:0.6669"><img src="/assets/photos/p23-t.jpg?v=7ef12be1" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p28.jpg?v=a3cf6ccb" style="--r:0.6669"><img src="/assets/photos/p28-t.jpg?v=d1179468" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p24.jpg?v=eb5a8d00" style="--r:0.6669"><img src="/assets/photos/p24-t.jpg?v=b0189cf6" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p25.jpg?v=f85714ae" style="--r:0.6669"><img src="/assets/photos/p25-t.jpg?v=eadb8156" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p30.jpg?v=daab5fee" style="--r:0.8000"><img src="/assets/photos/p30-t.jpg?v=041482b1" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p31.jpg?v=9bd7e1b3" style="--r:0.6663"><img src="/assets/photos/p31-t.jpg?v=54fb3b70" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p32.jpg?v=b29e6a57" style="--r:0.6669"><img src="/assets/photos/p32-t.jpg?v=e8207303" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p37.jpg?v=a18ae917" style="--r:0.6669"><img src="/assets/photos/p37-t.jpg?v=04dcf054" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p38.jpg?v=5c8344f9" style="--r:0.6669"><img src="/assets/photos/p38-t.jpg?v=e30cf447" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p39.jpg?v=74d94979" style="--r:0.6663"><img src="/assets/photos/p39-t.jpg?v=6553b4ab" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p40.jpg?v=473710e4" style="--r:0.6669"><img src="/assets/photos/p40-t.jpg?v=dc75d909" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p36.jpg?v=395faa06" style="--r:0.7344"><img src="/assets/photos/p36-t.jpg?v=da7a779f" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p26.jpg?v=1bee3908" style="--r:0.6894"><img src="/assets/photos/p26-t.jpg?v=8d11090e" alt="Street photograph, Lahore" loading="lazy"></a>
+      <a class="shot" href="/assets/photos/p41.jpg?v=65f855ea" style="--r:1.6559"><img src="/assets/photos/p41-t.jpg?v=3b332864" alt="Street photograph, Lahore" loading="lazy"></a>
     </div>
-  </section>
+  </main>
 
   <footer class="site-foot">
     <div class="fable" data-scene="photography" aria-hidden="true"></div>
     <div class="foot-in">
-      <span class="foot-social">
-        <span class="soc">
-          <a href="https://www.instagram.com/tayyabkhan.me" target="_blank" rel="noopener">instagram</a>
-          <a href="https://www.youtube.com/@tayyaabkhan" target="_blank" rel="noopener">youtube</a>
-        </span>
-        <a class="mail" href="mailto:tayyabkhanwork@gmail.com">tayyabkhanwork@gmail.com</a>
+      <span class="soc">
+        <a href="https://www.instagram.com/tayyabkhan.me" target="_blank" rel="noopener">instagram</a>
+        <a href="https://www.youtube.com/@tayyaabkhan" target="_blank" rel="noopener">youtube</a>
       </span>
-      <span class="cup"><svg class="tk cup" width="46" height="41" viewBox="0 0 34 30" fill="none"
-     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path fill="currentColor" d="M6.2 12.6h15.6v8.2c0 2.3-2 3.7-7.8 3.7s-7.8-1.4-7.8-3.7v-8.2Z"/>
-  <path d="M21.8 14.8c2.3-.4 3.5.4 3.5 2.1s-1.2 2.6-3.5 2.3"/>
-  <path class="st" d="M10.6 9.4c.9-1 .9-2.2 0-3.2"/>
-  <path class="st st2" d="M14 8.8c.9-1 .9-2.2 0-3.2"/>
-  <path class="st st3" d="M17.2 9.6c.9-1 .9-2.2 0-3.2"/>
-</svg></span>
+      <a class="mail" href="mailto:tayyabkhanwork@gmail.com">tayyabkhanwork@gmail.com</a>
+      <span class="cup" aria-hidden="true"></span>
     </div>
   </footer>
 </div>
 
-<script src="/assets/js/site.js?v=1de4efdd"></script>
-<script src="/assets/js/guy.js?v=a9420c6c"></script>
+<script src="/assets/js/site.js?v=d10db250"></script>
+<script src="/assets/js/pictures.js?v=93baf837"></script>
+<script src="/assets/js/guy.js?v=9809f024"></script>
 </body>
 </html>

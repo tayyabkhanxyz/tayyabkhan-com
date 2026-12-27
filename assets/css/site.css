@@ -1,109 +1,52 @@
-/* tayyabkhan.com — white paper, grey ink, grain, doodle rules */
+/* tayyabkhan.com. four columns, one red. */
 
-:root{
-  --bg:#fafafa;          /* reysu's palette, measured off their site */
-  --raise:#f0f0f0;
-  --ink:#1a1a1a;
-  --body:#666666;
-  --muted:#888888;
-  --faint:#777777;       /* small print: labels, captions, counts -- kept readable */
-  --line:#dddddd;
-  --skin:#fafafa;
-  --glow:rgba(20,20,20,.30);
-  --grain:.055;
-  --redgrain:.34;
-  --grainc-blend:multiply;
-  --grainc-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.86  0 0 0 0 0.12  0 0 0 0 0.09  1 0 0 0 -0.35'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23r)'/%3E%3C/svg%3E");
-  --track:#39393d;
-  --mail:#ff3b30;
-  --live:#ff3b30;
-  --green:#1a9e4b;
-  --pop:#c0392b;
-  --col:46rem;
-  --pad:clamp(1.25rem,5vw,2rem);
+:root{                   /* light: warm off-white paper */
+  --bg:#f8f5ef; --raise:#eeeae1; --ink:#12110f; --body:#23211e;
+  --muted:#67625b; --faint:#67625b; --line:#e2ddd3; --wait:#58534d; --hush:#a39d94;
+  --mail:#bb3015; --live:#bb3015; --btn:#cf3d17; --on:#fff; --green:#1a9e4b;
+  --grain:.09; --speck:.02;
+  --pad:clamp(1.25rem,4.5vw,3.5rem);
+  --g:clamp(10px,1.5vw,22px);          /* the gap between any two pictures, everywhere */
+  --top:92px;                          /* how tall the header is */
   --sans:Inter,system-ui,-apple-system,sans-serif;
-  --mono:Inter,system-ui,-apple-system,sans-serif;
+  --wait-o:.42;          /* how far back the things you are not reading about go */
   color-scheme:light;
 }
-:root[data-theme="dark"]{
-  --bg:#0a0a0a; --raise:#141414; --ink:#e5e5e5; --body:#e5e5e5;
-  --muted:#9a9a9a; --faint:#8e8e8e; --line:#222222; --skin:#0a0a0a;
-  --glow:rgba(255,255,255,.40); --grain:.075; --redgrain:.5; --pop:#e04b32; --mail:#ff453a; --live:#ff453a; --green:#30d158;
-  --grainc-blend:soft-light; --grainc-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23c)'/%3E%3C/svg%3E");
+:root:not([data-theme="light"]){     /* dark, which is how it opens */
+  --bg:#090909; --raise:#171514; --ink:#fff; --body:#fff;
+  --muted:#aaa5a2; --faint:#a09b98; --line:#292625; --wait:#b0aba8; --hush:#716c69;
+  --mail:#ff7d57; --live:#ff7d57; --btn:#cf3d17; --on:#fff; --green:#30d158; --grain:.1; --speck:.011; --wait-o:.26;
   color-scheme:dark;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0a0a0a; --raise:#141414; --ink:#e5e5e5; --body:#e5e5e5;
-    --muted:#9a9a9a; --faint:#8e8e8e; --line:#222222; --skin:#0a0a0a;
-    --glow:rgba(255,255,255,.40); --grain:.075; --redgrain:.5; --pop:#e04b32; --mail:#ff453a; --live:#ff453a; --green:#30d158;
-    --grainc-blend:soft-light; --grainc-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23c)'/%3E%3C/svg%3E");
-    color-scheme:dark;
-  }
 }
 
 *,*::before,*::after{box-sizing:border-box}
-
-/* present for search engines and screen readers, invisible on screen --
-   the visible headings were removed deliberately. */
-.sr-only{
-  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
-  overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
-}
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
 html{-webkit-text-size-adjust:100%}
-body{
-  margin:0; background:var(--bg); color:var(--body);
-  font-family:var(--sans); font-size:15px; line-height:1.5;
-  letter-spacing:normal; -webkit-font-smoothing:antialiased;
-}
+body{margin:0; background:var(--bg); color:var(--body); font-family:var(--sans); font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased}
 ::selection{background:var(--ink); color:var(--bg)}
-/* height:auto is the companion to max-width:100% -- without it, an image
-   carrying width/height attributes keeps its attribute height while the
-   width shrinks, and stretches. The homepage portrait did exactly that
-   on mobile: 200x345 against a true 2:3, so 45px too tall. */
-img{max-width:100%; height:auto; display:block}
-a{color:inherit}
+img,video{display:block}
+a{color:inherit; text-decoration:none}
+h1,h2,h3,p,figure,blockquote{margin:0; font-weight:400; font-size:inherit}
+button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-align:inherit}
+:focus-visible{outline:1px solid var(--muted); outline-offset:4px; border-radius:1px}
 
-/* ---------- grain ---------- */
-#grain{
-  position:fixed; top:-50%; left:-50%; width:200%; height:200%;
-  pointer-events:none; z-index:9999; opacity:var(--grain);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:grain 900ms steps(6) infinite;
-  will-change:transform;
-}
-#grain-c{
-  position:fixed; top:-50%; left:-50%; width:200%; height:200%;
-  pointer-events:none; z-index:9998;
-  opacity:var(--redgrain); mix-blend-mode:var(--grainc-blend);
-  background-image:var(--grainc-img);
-  animation:grain 1100ms steps(5) infinite reverse;
-  will-change:transform;
-}
+/* ---------- film grain ----------
+   site.js makes one square of it. a new frame 14 times a second, nothing slides. it sits in the
+   mid-tones of the pictures, with only a trace in the black. */
+#grain,#grain-c{position:fixed; top:-220px; left:-220px; width:calc(100% + 440px); height:calc(100% + 440px); pointer-events:none;
+  background-image:var(--film,none); background-size:200px; animation:film .58s step-end infinite}
+#grain{z-index:9999; mix-blend-mode:overlay; opacity:var(--grain)}
+#grain-c{z-index:9998; opacity:var(--speck); animation-direction:reverse}
+@keyframes film{0%{transform:translate(0,0)}12%{transform:translate(-91px,47px)}25%{transform:translate(63px,-118px)}37%{transform:translate(-37px,-73px)}50%{transform:translate(128px,81px)}62%{transform:translate(-142px,-29px)}75%{transform:translate(29px,139px)}87%{transform:translate(97px,-52px)}}
+/* anything playing, or full screen, is the work itself. it stays clean */
+body:has(.view>.film.on,.viewer) :is(#grain,#grain-c){opacity:0}
 
-@keyframes grain{
-  0%{transform:translate(0,0)} 16%{transform:translate(-3%,-4%)}
-  33%{transform:translate(-5%,2%)} 50%{transform:translate(3%,-3%)}
-  66%{transform:translate(-2%,4%)} 83%{transform:translate(4%,2%)}
-  100%{transform:translate(0,0)}
-}
-@media (prefers-reduced-motion:reduce){#grain,#grain-c{animation:none}}
+.wrap{overflow-x:clip; max-width:88rem; margin:0 auto; padding-inline:var(--pad); min-height:100vh; min-height:100svh; display:flex; flex-direction:column}
 
-/* ---------- glow on hover ---------- */
-.glow{transition:text-shadow .3s ease}
-.glow:hover{color:var(--ink); text-shadow:0 0 14px var(--glow)}
-
-.wrap{max-width:var(--col); margin:0 auto; padding-inline:var(--pad)}
-.col{max-width:40rem}
-section{padding-block:clamp(2rem,5.5vw,3.25rem)}
-.mono{font-size:12px; color:var(--muted)}
-.label{font-size:12px; font-weight:400; letter-spacing:1.2px; text-transform:uppercase;
-  color:var(--faint); display:block; margin-bottom:1.1rem}
-
-/* ---------- header ---------- */
-.site-head{display:flex; align-items:center; gap:.7rem; padding-top:1.4rem; padding-bottom:clamp(2.5rem,7vw,4rem)}
-.mark{display:flex; align-items:center; gap:.55rem; text-decoration:none; color:var(--ink)}
-.mark{line-height:0}
+/* ---------- header: it scrolls away with the page ---------- */
+.site-head{position:relative; height:var(--top); flex:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:var(--g); align-items:center}
+.mark{display:flex; align-items:center; gap:.7rem; position:relative; z-index:1; width:fit-content}
+.mark b{font-size:15px; font-weight:500; letter-spacing:-.2px; color:var(--ink); white-space:nowrap}
 /* a sunflower that keeps lahore's hours: 86 pictures of one flower in a single image,
    11 across and 8 down. site.js picks the picture for the time of day and moves it in a
    light breeze on a canvas; ::before is the plain picture, for when it can't.
@@ -111,12 +54,18 @@ section{padding-block:clamp(2rem,5.5vw,3.25rem)}
 .flower{position:relative; display:block; width:64px; height:64px; margin:-11px -11px -11px -6px}
 .flower::before{
   content:""; position:absolute; inset:3.3%;
-  background:url("../img/sun-day.webp") var(--fx,50%) var(--fy,42.86%) / 1100% 800% no-repeat;
+  background:url("../img/sun-day.webp?v=50894186") var(--fx,50%) var(--fy,42.86%) / 1100% 800% no-repeat;
 }
 .flower canvas{position:absolute; inset:0; width:100%; height:100%}
 .flower.live::before{display:none}
 @media (max-width:600px){.flower{width:56px; height:56px; margin:-10px -10px -10px -5px}}
-.head-right{margin-left:auto; display:flex; align-items:center; gap:1.25rem}
+
+.site-nav{grid-column:span 2; display:flex; gap:1.6rem; position:relative; z-index:1; white-space:nowrap}
+.site-nav a{font-size:15px; color:var(--wait); position:relative; padding:.4rem 0; transition:color .12s linear}
+.site-nav a:hover{color:var(--ink)}
+.site-nav a[aria-current]{color:var(--ink)}
+.site-nav a[aria-current]::before{content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--live)}      /* you are here */
+.head-right{justify-self:end; display:flex; align-items:center; gap:1.25rem; position:relative; z-index:1}
 .clock{font-size:12px; font-weight:400; text-align:right; line-height:1.45; color:var(--faint)}
 .clock .dot{display:inline-block; width:6px; height:6px; border-radius:50%;
   background:var(--green); margin-right:.4rem; vertical-align:middle; position:relative; top:-1px;
@@ -141,119 +90,214 @@ section{padding-block:clamp(2rem,5.5vw,3.25rem)}
 .tog[aria-pressed="false"] .sun {opacity:1; transform:none}
 .tog[aria-pressed="true"]  .moon{opacity:1; transform:none}
 
-.site-nav{display:flex; gap:1.1rem; align-items:center; flex-wrap:wrap}
-.site-nav a{font-size:13px; text-decoration:none; color:var(--muted)}
-.site-nav a[aria-current="page"]{color:var(--ink)}
-@media (max-width:600px){
-  .site-head{padding-top:1.5rem; padding-bottom:2rem; gap:.75rem}
-  .site-nav{margin-left:0; width:100%; gap:.95rem}
-  .site-nav a{font-size:13px}
+/* ---------- pictures ---------- */
+.wide{flex:1; padding-block:clamp(1rem,3.5vh,2.25rem) clamp(4rem,11vh,7rem)}
+.wide>*+*{margin-top:clamp(2.75rem,6.5vh,4rem)}
+.wide>.ch+.ch{margin-top:clamp(1.5rem,3.6vh,2.1rem)}
+.wide>.part-of,.wide>.others,.wide>.end{margin-top:clamp(4rem,11vh,6.5rem)}
+.wide>.sr-only+*{margin-top:0!important}
+/* four columns. whose it is in the first, the work in the other three */
+.wide>.ch,.part-of,.spread,.edit .end{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--g)}
+.wide .set,.says,.faces,.logos{grid-column:2/-1}
+.wide .set,.says{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--g)}
+.edit .end .cta{grid-column:2; justify-self:start}
+.wide>.others{display:block} .wide .set.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wide a>img,.wide .film>img{display:block; width:100%; height:auto; border-radius:3px; background:var(--raise)}
+/* whose they are, and under it the name of the one you are pointing at */
+.tag{font-size:13px; line-height:1.5; color:var(--faint); padding-right:1rem}
+.wide .who{margin:0; flex-wrap:wrap; column-gap:.55rem; font-size:15px; line-height:1.4}
+.title{display:block; margin-top:.4rem; font-size:13px; line-height:1.45; color:var(--wait)}
+.others .tag{display:flex; justify-content:space-between; gap:1.5rem; padding:0; margin-bottom:.8rem} .others .title{margin:0}
+.vid,.shot{display:block; position:relative; cursor:pointer}
+.vid small{display:block; margin-top:.55rem; font-size:12px; color:var(--faint)}
+/* point at one and the others step back */
+@media (hover:hover){
+  .set:hover .vid:not(:hover) img{opacity:.5}
+  .set .vid img{transition:opacity .18s linear}
 }
+/* every channel, with its face */
+.faces{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:2.1rem var(--g)}
+.faces a{display:grid; align-content:start; justify-items:start; font-size:13px; line-height:1.45}
+.faces a>img{width:84px; height:84px; border-radius:50%; margin-bottom:.75rem}
+.faces b{font-weight:500; color:var(--ink)} .faces small{font-size:12px; color:var(--faint)}
+/* one big picture over two columns, and a few words next to it */
+.reel{grid-column:span 2; display:block; aspect-ratio:16/9; background:var(--raise); border-radius:3px; overflow:hidden}
+.reel>*{width:100%; height:100%; object-fit:cover; border:0; display:block}
+.beside{grid-column:span 2; align-self:center; max-width:32rem; padding-left:clamp(0px,1.6vw,1.6rem)}
+.big{display:block; width:fit-content; margin:.15rem 0 .4rem; font-size:20px; letter-spacing:-.4px; line-height:1.35; color:var(--ink)}
+.big i{font-style:normal; display:inline-block; transition:transform .3s cubic-bezier(.2,.7,.3,1)}
+.big:hover i{transform:translateX(4px)}
+.beside.prose{font-size:15px; color:var(--body)} .beside.prose p+p{margin-top:1rem} .beside.prose #subs{margin-top:1.6rem}
+/* what they say: the person, and one line. press it and they say all of it */
+.say{display:grid; grid-template-columns:42% minmax(0,1fr); gap:clamp(.8rem,1.4vw,1.25rem); align-items:end; width:100%}
+.film{position:relative; display:block; aspect-ratio:9/16; border-radius:3px; overflow:hidden; background:var(--raise)}
+.film>img{position:absolute; inset:0; width:100%; height:100%!important; object-fit:cover}
+.part-of .tag p,.say .q small{text-wrap:balance}
+.say .q{display:grid; font-size:15px; line-height:1.45; letter-spacing:-.2px; color:var(--ink)}
+.say small{margin-top:.7rem; font-size:12px; letter-spacing:0; color:var(--faint)}
+.go{display:flex; align-items:center; gap:.4rem; margin-top:.15rem; font-size:12px; letter-spacing:0; color:var(--wait); font-variant-numeric:tabular-nums}
+.go svg{width:8px; height:9px; fill:var(--live)} .say:hover .go{color:var(--ink)}
+.logos{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.5rem 2rem; min-height:62px}
+.logos img{height:var(--h); width:auto; opacity:.62; filter:grayscale(1) invert(1); mix-blend-mode:screen; transition:opacity .2s}
+.logos img:hover{opacity:1}
+:root[data-theme="light"] .logos img{filter:grayscale(1); mix-blend-mode:multiply}
 
-/* ---------- hero ---------- */
-.hero{display:grid; grid-template-columns:1fr 230px; gap:clamp(1.5rem,5vw,3rem); align-items:start}
-.hero .me img{border-radius:2px}
-.hero .me figcaption{font-size:11px; color:var(--faint); margin-top:.6rem}
-h1{font-size:28px; font-weight:700; color:var(--ink); letter-spacing:-.7px; line-height:1.15; margin:0 0 .9rem}
-.bio{margin:0; max-width:46ch; font-size:16px; line-height:1.6}
-.bio a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line)}
-.bio a:hover{border-bottom-color:var(--muted); text-shadow:0 0 14px var(--glow)}
-@media (max-width:620px){
-  .hero{grid-template-columns:1fr; gap:1.75rem}
-  .hero .me{max-width:200px}
-}
+/* ---------- photography: every photo keeps its shape, every row fills the page ----------
+   four across, or two and a wide one. on a phone it is two, or a wide one on its own. */
+.wall{container-type:inline-size; display:flex; flex-wrap:wrap; gap:var(--g); --h:30.5cqw}
+.wall .shot{flex:var(--r) 1 calc(var(--r) * var(--h)); aspect-ratio:var(--r); min-width:0}
+.wall .shot>img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
 
-/* ---------- index ---------- */
-.rows{display:grid}
-.row{display:flex; flex-direction:column; align-items:flex-start; gap:.3rem; padding:.85rem 0; text-decoration:none;
-  border-bottom:1px solid var(--line)}
-.row:first-child{border-top:1px solid var(--line)}
-.rows.plain .row{border:0}
-.row .n{font-size:16px; font-weight:500; letter-spacing:-.4px; color:var(--body); transition:text-shadow .3s}
-.row .d{font-size:13px; color:var(--faint)}
-.row:hover .n{color:var(--ink); text-shadow:0 0 14px var(--glow)}
-.row:hover .d{color:var(--muted)}
+/* ---------- home: hello, five ways in, and one picture that stays put ---------- */
+.home .sheet{grid-template-columns:clamp(19rem,33vw,27rem) minmax(0,1fr); column-gap:clamp(2.5rem,6.5vw,7rem)}
+.home .words{align-self:center; padding:0 0 3rem} .home h1{font-weight:500}
+.rows{display:grid; margin-top:clamp(1.5rem,4.6vh,2.75rem)}
+.row{display:grid; grid-template-columns:8.6rem minmax(0,1fr) auto; align-items:baseline; padding:.62rem 0; color:var(--ink); position:relative}
+.row .n{font-size:17px; font-weight:500; letter-spacing:-.35px}
+.row small{font-size:13px; color:var(--faint); transition:color .12s linear}
+.row .to{font-size:14px; color:var(--hush); transition:color .12s linear, transform .3s cubic-bezier(.2,.7,.3,1)}
+.row::before{content:""; position:absolute; left:-15px; top:calc(50% - 2.5px); width:5px; height:5px; border-radius:50%; background:var(--live); opacity:0}
+.row:is(:hover,:focus-visible)::before{opacity:1} .row:is(:hover,:focus-visible) :is(small,.to){color:var(--ink)} .row:hover .to{transform:translateX(3px)}
+.me{justify-self:end; align-self:center; padding-bottom:1.5rem}
+.me img{display:block; width:auto; height:min(100vh - var(--top) - 11.1rem, 52vw); height:min(100svh - var(--top) - 11.1rem, 52vw); min-height:24rem; aspect-ratio:2/3; object-fit:cover; border-radius:2px; background:var(--raise)}
+.me figcaption{margin-top:.7rem; font-size:12px; color:var(--faint)}
+.home .head-right{grid-column:4}
+/* the film burn, behind everything, on home, about and contact. burn.js draws it */
+body:has(>#burn){position:relative} #burn{position:absolute; left:0; top:0; width:100%; height:100%; z-index:-1; pointer-events:none} body:has(>#burn) .site-foot{background:none}
+@media (max-width:760px){body:not(.home)>#burn{display:none}}
+@media (max-width:1180px){.row{grid-template-columns:7rem minmax(0,1fr) auto} .row small{font-size:12.5px}}
+@media (min-width:761px) and (max-height:760px){.home .words{padding-bottom:1rem} .home .lead{font-size:18px} .rows{margin-top:1.25rem} .row{padding:.45rem 0} .me img{min-height:16rem}}
+
+/* ---------- the page: words, and the picture ---------- */
+.sheet{flex:1; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:var(--g)} .sheet>.stage{grid-column:span 3}
+.still .sheet>*{grid-column:span 2} .still .words{max-width:28rem}
+.words{min-width:0; padding-right:clamp(0rem,2.4vw,2.5rem); padding-block:clamp(1rem,6vh,4rem) clamp(5rem,22vh,12rem)}
+
+/* the space the picture lives in. the frame works out its own size from its shape (--r),
+   so a tall photo and a wide video take up about the same amount of wall. */
+.stage{position:sticky; top:var(--top); height:calc(100vh - var(--top) - 7rem); height:calc(100svh - var(--top) - 7rem);
+  container-type:size; display:grid; align-items:center; justify-items:start; min-width:0}
+.frame{--r:1.7778; --w:min(100cqw, 100cqw * sqrt(var(--r) * .5625) * var(--grow,1), (100cqh - 3.5rem) * var(--r));
+  position:relative; width:var(--w); height:calc(var(--w) / var(--r)); view-transition-name:still}
+.view{position:absolute; inset:0; overflow:hidden; border-radius:2px; background:var(--raise)}
+.view>*{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border:0; visibility:hidden}
+.view>.on{visibility:visible}
+.frame.can .view{cursor:pointer}
+.cap{position:absolute; top:100%; left:0; right:0; margin-top:.7rem; font-size:12px; line-height:1.4; color:var(--faint); display:flex; gap:1rem; white-space:nowrap}
+/* how far into a clip you are. a hairline until you go near it */
+.run{position:absolute; left:0; right:0; bottom:0; height:18px; cursor:pointer; visibility:visible!important; top:auto; z-index:2}
+.run::before,.run i{content:""; position:absolute; left:0; bottom:0; height:2px; width:100%; background:rgba(255,255,255,.25); transition:height .15s}
+.run i{width:0; background:var(--mail)}
+.run:hover::before,.run:hover i{height:5px}
+
+/* ---------- things you can read about, that the picture follows ---------- */
+.it{display:block; position:relative; color:var(--wait); cursor:pointer; transition:color .12s linear}
+.it.on{color:var(--ink)}
+/* the red light that says this is the one on screen */
+.it::before{content:""; position:absolute; left:-15px; top:calc(50% - 2.5px); width:5px; height:5px; border-radius:50%; background:var(--live); opacity:0}
+.it.on::before{opacity:1}
+.big.it::before{top:.6em} .end.it::before{display:none}
+.part+.part{margin-top:clamp(3.5rem,9vh,5.5rem)}
+.part+.part.near{margin-top:2rem}
+.part>h2{font-size:12px; color:var(--faint); margin-bottom:1.5rem}
+.line>h2.it{display:block; padding:0} .line>h2.it.on{color:var(--ink)} .line>h2.it::before{top:.52em}
+.ch+.ch{margin-top:1.7rem}
+.who{display:flex; align-items:baseline; gap:.6rem; margin-bottom:.3rem; font-size:15px; font-weight:500; letter-spacing:-.2px; color:var(--ink); width:fit-content}
+.who small,.it small{font-size:12px; font-weight:400; letter-spacing:0; color:var(--faint)}
+.ch .it{padding:.27rem 0; line-height:1.45}
+.line .it{display:flex; justify-content:space-between; align-items:baseline; gap:1rem; padding:.32rem 0}
+.big.it{font-size:20px; letter-spacing:-.4px; line-height:1.35}
+.big.it span{display:inline-block; transition:transform .3s cubic-bezier(.2,.7,.3,1)}
+.big.it:hover span{transform:translateX(4px)}
+.big.it small{display:block; margin-top:.45rem; font-size:13px; line-height:1.5}
+
+.cta{display:inline-block; border-radius:2px; padding:.85rem 2.2rem; font-size:14px; font-weight:500; letter-spacing:.2px;
+  color:var(--on); border:1px solid var(--btn); background:var(--btn); transition:color .2s, background .2s}
+.cta:hover{background:transparent; color:var(--mail)}
+.next{display:inline-flex; align-items:baseline; gap:.35rem; font-size:14px; font-weight:500; color:var(--ink)}
+.next span{color:var(--faint); transition:transform .2s}
+.next:hover span{transform:translate(2px,-2px)}
+
+/* the last line on a page: where to go from here */
+.onward{display:block; width:fit-content; margin-top:clamp(3rem,8vh,4.5rem); font-size:14px; color:var(--wait)}
+.onward span{display:inline-block; transition:transform .3s cubic-bezier(.2,.7,.3,1)}
+.onward:hover{color:var(--ink)} .onward:hover span{transform:translateX(4px)} .onward.back:hover span{transform:translateX(-4px)}
 
 /* ---------- prose ---------- */
-.prose p{margin:0 0 1.1rem; font-size:16px; line-height:1.6}
-.prose p:last-child{margin-bottom:0}
-.prose strong{color:var(--ink); font-weight:500}
-.prose a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line)}
-.prose a:hover{border-bottom-color:var(--muted); text-shadow:0 0 14px var(--glow)}
-.prose h2{font-size:16px; font-weight:700; color:var(--ink); letter-spacing:-.4px; margin:2.1rem 0 .75rem}
-.prose h2:first-child{margin-top:0}
-#age{font-variant-numeric:tabular-nums; white-space:nowrap}
-.pull{color:var(--ink); margin:1.6rem 0; padding-left:1rem; border-left:1px solid var(--line); font-size:16px; line-height:1.6}
+.prose{font-size:16px; line-height:1.65}
+.prose p+p{margin-top:1.15rem}
+.lead{font-size:clamp(20px,1.65vw,24px); line-height:1.5; letter-spacing:-.022em; color:var(--ink)}
+.lead p+p,.lead h1+p{margin-top:1.05em}
 
-/* ---------- brands ---------- */
-.brands{display:flex; align-items:center; gap:2.1rem; flex-wrap:wrap}
-.brands img{height:24px; width:auto; opacity:.42; filter:grayscale(1) contrast(1.05);
-  mix-blend-mode:multiply; transition:opacity .25s}
-:root[data-theme="dark"] .logo{filter:brightness(1.06)}
-:root[data-theme="dark"] .brands img{filter:grayscale(1) invert(1); mix-blend-mode:screen}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{filter:brightness(1.06)}}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brands img{filter:grayscale(1) invert(1); mix-blend-mode:screen}}
-.brands img:hover{opacity:.85}
-.b-anthropic{height:27px!important} .b-openai{height:28px!important} .b-notion{height:32px!important} .b-cokestudio{height:76px!important}
+/* a link inside a sentence */
+.lead .it::before{display:none}
+.lead .it{display:inline; color:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.24em; text-decoration-color:color-mix(in srgb,var(--ink) 32%,transparent); transition:text-decoration-color .2s}
+.lead .it.on,.lead .it:hover{text-decoration-color:var(--ink)}
 
-/* ---------- channels ---------- */
-.chan{display:flex; justify-content:space-between; align-items:baseline; gap:1rem;
-  padding:.7rem 0; text-decoration:none; border-bottom:1px solid var(--line)}
-.chan:first-of-type{border-top:1px solid var(--line)}
-.chan .n{font-size:15px; font-weight:500; transition:text-shadow .3s}
-.chan:hover .n{color:var(--ink); text-shadow:0 0 14px var(--glow)}
-.chan .s{font-size:11px; color:var(--faint); white-space:nowrap}
+/* ---------- pages that hold still: about, contact, 404 ---------- */
+.still .stage{position:relative; top:0; height:calc(100svh - var(--top) - 7.6rem); min-height:26rem}
+.still .words{align-self:center; padding-block:0 3rem}
+.age-live{font-family:'VT323',ui-monospace,monospace; font-size:18px; line-height:1; letter-spacing:.6px; color:var(--faint); font-variant-numeric:tabular-nums}
 
-/* ---------- videos ---------- */
-.vids{display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:1.1rem}
-.vid{text-decoration:none; display:block}
-.vid .t{aspect-ratio:16/9; overflow:hidden; border-radius:2px; background:var(--raise); margin-bottom:.55rem; position:relative}
-.vid .t img{width:100%; height:100%; object-fit:cover; transition:transform .6s cubic-bezier(.2,.7,.3,1)}
-.vid:hover .t img{transform:scale(1.03)}
-.vid h3{font-size:13px; font-weight:500; line-height:1.4; margin:0 0 .2rem; color:var(--body);
-  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
-  transition:text-shadow .3s}
-.vid:hover h3{color:var(--ink); text-shadow:0 0 14px var(--glow)}
-.vid .m{font-size:11px; color:var(--faint)}
-/* work grouped by channel */
-.work + .work{margin-top:2.25rem}
-/* the case study link card on the editing page */
-.case{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1.4rem; align-items:center; text-decoration:none}
-.case .t{aspect-ratio:16/9; overflow:hidden; border-radius:2px; background:var(--raise); position:relative}
-/* a reel of the pieces inside the case study, played over the photo on hover
-   (or while on screen, on phones) */
-.case .reel{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .35s ease}
-.case.playing .reel{opacity:1}
-.case .t img{width:100%; height:100%; object-fit:cover; transition:transform .6s cubic-bezier(.2,.7,.3,1)}
-
-.case .k{font-size:11px; letter-spacing:1.2px; text-transform:uppercase; color:var(--faint)}
-.case h3{font-size:18px; font-weight:500; margin:.45rem 0 .4rem; color:var(--ink); transition:text-shadow .3s}
-.case h3 span{display:inline-block; transition:transform .3s cubic-bezier(.2,.7,.3,1)}
-.case:hover h3{text-shadow:0 0 14px var(--glow)}
-.case:hover h3 span{transform:translateX(4px)}
-.case p{font-size:13px; line-height:1.55; color:var(--muted); margin:0}
-@media (max-width:560px){.case{grid-template-columns:1fr; gap:.9rem}}
-.ch-head{display:flex; align-items:baseline; gap:.7rem; text-decoration:none; margin-bottom:.9rem}
-.ch-head .n{font-size:14px; font-weight:500; letter-spacing:-.3px; color:var(--ink);
-  transition:text-shadow .3s; white-space:nowrap}
-.ch-head:hover .n{text-shadow:0 0 14px var(--glow)}
-.ch-head .rule{flex:1; height:1px; background:var(--line); transform:translateY(-4px)}
-.ch-head .c{font-size:11px; color:var(--faint); white-space:nowrap}
-
-/* contact button — breathes on its own */
-.cta-wrap{padding-block:clamp(2.5rem,7vw,4rem); display:flex; justify-content:center}
-.cta{
-  display:inline-block; text-decoration:none; border-radius:2px;
-  padding:.85rem 2.2rem; font-size:14px; font-weight:500; letter-spacing:.2px;
-  color:#fff; border:1px solid var(--mail); background:var(--mail);
-  animation:breathe 4.5s ease-in-out infinite;
-  transition:color .25s, background .25s, border-color .25s;
+/* ---------- anything you click opens here, as big as the screen goes ---------- */
+:root.dim{--bg:#080808!important}
+.viewer{position:fixed; inset:0; z-index:10000; background:#080808; color:#e5e5e5; display:grid; place-items:center; cursor:zoom-out; touch-action:pinch-zoom; outline:0; view-transition-name:viewer}
+.viewer .big-one{position:relative; width:min(100vw - 10rem, 100vh * var(--r)); width:min(100vw - 10rem, 100svh * var(--r)); aspect-ratio:var(--r); view-transition-name:frame}
+.viewer .plays{width:min(100vw - 10rem, (100vh - 9rem) * var(--r)); width:min(100vw - 10rem, (100svh - 9rem) * var(--r))}
+.viewer .big-one>*{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border:0}
+.viewer iframe{opacity:0; transition:opacity .2s} .viewer iframe.in{opacity:1}
+.viewer button{position:absolute; min-width:44px; min-height:44px; text-align:center; font-size:14px; color:#c4c0bd}
+.viewer button:hover{color:#fff}
+.viewer .x{top:.55rem; right:.9rem; padding:0 .6rem}
+.viewer .b,.viewer .n{top:calc(50% - 40px); width:5rem; height:80px; font-size:26px; line-height:1}
+.viewer .b{left:0} .viewer .n{right:0}
+.viewer .about{position:absolute; left:5rem; right:5rem; bottom:1.35rem; text-align:center; font-size:14px; color:#e5e5e5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; pointer-events:none}
+.viewer .about small{font-size:inherit; color:#a09b98; margin-left:.5rem}
+.viewer .count{position:absolute; right:1.5rem; bottom:1.35rem; font-size:12px; color:#a09b98; font-variant-numeric:tabular-nums}
+/* somebody talking: them on the left, what they are saying on the right */
+.talk{--h:min(100svh - 6rem, (50vw - 5.5rem - 2.5vw) / .5625); grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:5vw; padding-inline:5.5rem}
+.talk .big-one{width:calc(var(--h) * .5625); aspect-ratio:9/16; justify-self:end; border-radius:4px; overflow:hidden; cursor:pointer}
+.talk .big-one img{pointer-events:none; transition:opacity .3s} .talk .going:not(.done) img{opacity:0}
+.talk .big-one .run{inset:auto 0 0; height:18px} .talk .run i{background:#ff7d57} .talk .count{display:none}
+.speech{justify-self:start; width:100%; max-width:35rem; height:var(--h); display:grid; grid-template-rows:minmax(0,1fr) auto; cursor:default}
+.pane{position:relative; overflow:hidden; view-transition-name:words; -webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent); mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.roll{position:relative; font-size:clamp(20px,2.25vw,34px); line-height:1.32; letter-spacing:-.02em; color:#fff; transition:transform .7s cubic-bezier(.22,.8,.2,1)}
+.roll p{opacity:.24; transition:opacity .4s} .roll p+p{margin-top:.75em} .roll p.on{opacity:1}
+.roll w{transition:opacity .12s linear} .roll p.on w:not(.on){opacity:.36} .roll p.on w.num.on{color:#ff7d57}
+.by{padding-top:1rem; font-size:14px} .by span{margin-left:.7rem; color:#a09b98; font-variant-numeric:tabular-nums}
+@media (max-width:760px) and (orientation:portrait){
+  .talk{--h:min(52svh, (100vw - 2.5rem) / .5625); grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); row-gap:1rem; padding:3.3rem 1.25rem 3.9rem}
+  .talk .big-one{justify-self:center} .speech{height:100%; justify-self:center; text-align:center} .by{padding-top:.7rem}
+  .viewer:not(.talk) .big-one,.viewer .plays{width:min(100vw, (100vh - 9rem) * var(--r)); width:min(100vw, (100svh - 9rem) * var(--r))}
+  .viewer .b,.viewer .n{top:auto; bottom:.4rem; height:48px}
+  .viewer .b{left:calc(50% - 7rem)} .viewer .n{right:calc(50% - 7rem)}
+  .viewer .count{left:0; right:0; bottom:1.35rem; text-align:center}
+  .viewer .about{left:1.25rem; right:1.25rem; bottom:4.2rem; white-space:normal}
+  .viewer .about small{display:block; margin:0}
 }
-@keyframes breathe{
-  0%,100%{box-shadow:0 0 0 rgba(255,59,48,0), inset 0 0 0 rgba(255,59,48,0)}
-  50%{box-shadow:0 0 22px rgba(255,59,48,.32), inset 0 0 12px rgba(255,59,48,.10)}
-}
-.cta:hover{background:transparent; color:var(--mail); animation-play-state:paused}
+
+/* ---------- case study ---------- */
+.it .sw{display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:.65rem; box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 22%,transparent); transform:translateY(1px)}
+/* the boards on the case study. first all of it, then the one you are reading about */
+.room img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.room img[data-k]{opacity:0; filter:brightness(1.13) saturate(1.06); transition:opacity .45s ease} .room img.lit{opacity:1}
+/* a dot of the colour, on the thing it came from */
+.room i{position:absolute; width:32px; height:32px; margin:-16px; border-radius:50%; border:2px solid #fff; box-shadow:0 1px 5px rgba(0,0,0,.3); opacity:0; transform:scale(.4); transition:opacity .25s ease, transform .35s cubic-bezier(.2,.8,.3,1)}
+.room.all i{opacity:1; transform:scale(.55)} .room i.lit{opacity:1; transform:none}
+.wall3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:minmax(0,1fr); gap:6px; background:var(--bg)}
+.wall3>div{position:relative; overflow:hidden; border-radius:2px; background:#EFE8E1; color:#2A2622; container-type:size; display:grid; place-items:center; text-align:center; line-height:1.1; opacity:var(--wait-o); transition:opacity .3s ease}
+.wall3:not(.one)>div,.wall3>.lit{opacity:1}
+.wall3 span{padding:0 5cqw} .wall3 span span{padding:0}
+.wall3 img,.wall3 video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.wall3 video{visibility:hidden} .view>.on .going video,.view>.on.going>video{visibility:visible}
+.film{background:#0b0b0b; cursor:pointer} .film>img,.film>video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover} .film>video{visibility:hidden}
+.view>.film:not(.on) .run{visibility:hidden!important}
+.sound{position:absolute; z-index:3; left:14px; bottom:18px; display:flex; align-items:center; gap:.55rem; padding:.5rem .8rem .5rem .7rem; border-radius:2px; background:rgba(8,8,8,.72); color:#fff; font-size:12.5px; line-height:1.3; transition:background .2s}
+.sound:hover{background:#080808} .sound::after{content:""; position:absolute; inset:-7px}
+.sound svg{width:17px; height:13px; fill:#fff} .sound .no,.sound .yes{fill:none; stroke:#fff; stroke-width:1.4; stroke-linecap:round} .sound .yes,.loud .no{display:none} .loud .yes{display:inline}
+.bye{display:grid; grid-template-columns:56.25% 1fr; background:#EFE8E1}
+.bye img{width:100%; height:100%; object-fit:cover} .bye p{align-self:center; justify-self:center; display:flex; gap:clamp(5px,1.1cqw,12px)}
+.bye i{width:clamp(12px,2.6cqw,26px); aspect-ratio:1; border-radius:50%; box-shadow:0 0 0 1px rgba(42,38,34,.45)}
 
 /* live subscriber count */
 #subs{display:flex; align-items:baseline; gap:.6rem; margin:0; font-size:13px; color:var(--faint)}
@@ -264,115 +308,15 @@ h1{font-size:28px; font-weight:700; color:var(--ink); letter-spacing:-.7px; line
   width:7px; height:7px; border-radius:50%; background:var(--live); flex:none;
   align-self:center; box-shadow:0 0 0 0 var(--live); animation:pulse 1.8s ease-out infinite;
 }
-#subs[data-live="false"] .pulse{opacity:.9}
+#subs[data-live="false"] .pulse{animation:none; background:var(--faint)}      /* an older number, so it doesn't pretend */
 @keyframes pulse{
   0%{box-shadow:0 0 0 0 var(--live); opacity:1}
   70%{box-shadow:0 0 0 7px rgba(255,59,48,0); opacity:.85}
   100%{box-shadow:0 0 0 0 rgba(255,59,48,0); opacity:1}
 }
 
-.embed{aspect-ratio:16/9; width:100%; border:0; border-radius:2px; background:var(--raise)}
-
-
-/* ---------- client reviews ---------- */
-.reviews{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(1rem,2.5vw,1.6rem)}
-@media (max-width:760px){.reviews{grid-template-columns:1fr; max-width:22rem}}
-.rev{margin:0}
-/* the quote and the live transcript share one box, so nothing shifts when
-   a video starts: the quote fades out, the spoken line fades in. */
-.says{position:relative; min-height:calc(15px * 1.5 * 3); margin-bottom:.9rem}
-.rev blockquote,.rev .live{
-  position:absolute; inset:0; margin:0;
-  font-size:15px; line-height:1.5; letter-spacing:-.2px;
-  transition:opacity .35s ease;
-}
-.rev blockquote{color:var(--ink); opacity:1}
-.rev .live{color:var(--muted); opacity:0}
-.rev.playing blockquote{opacity:0}
-.rev.playing .live{opacity:1; color:var(--ink)}
-/* words arrive as they are spoken: unsaid words sit back, said words step up */
-.rev .live w{display:inline; opacity:.28; transition:opacity .09s linear, color .09s linear}
-.rev .live w.said{opacity:1}
-/* the concrete claims -- numbers -- carry the weight, so they get the accent */
-.rev .live w.num.said{color:var(--mail); font-weight:500}
-@media (max-width:760px){.says{min-height:calc(15px * 1.5 * 4)}}
-.rev blockquote::before{content:"\201C"}
-.rev blockquote::after{content:"\201D"}
-.player{
-  position:relative; aspect-ratio:9/16; overflow:hidden; border-radius:2px;
-  background:var(--raise); cursor:pointer;
-}
-.player img,.player video{width:100%; height:100%; object-fit:cover; display:block}
-.player img{transition:transform .6s cubic-bezier(.2,.7,.3,1), filter .3s}
-.player:hover img{transform:scale(1.03); filter:brightness(1.06)}
-.play{
-  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
-  width:52px; height:52px; border-radius:50%; border:0; cursor:pointer;
-  background:rgba(12,12,12,.55); backdrop-filter:blur(6px);
-  display:grid; place-items:center; padding:0;
-  transition:background .25s, transform .25s cubic-bezier(.2,.7,.3,1);
-}
-.play svg{width:22px; height:22px; fill:#fff; margin-left:2px}
-.player:hover .play{background:var(--mail); transform:translate(-50%,-50%) scale(1.06)}
-.rev figcaption{
-  margin-top:.7rem; font-size:13px; color:var(--body);
-  display:flex; flex-wrap:wrap; gap:.5rem; align-items:baseline;
-}
-.rev figcaption span{font-size:11px; color:var(--faint)}
-.player video{background:#000}
-
-/* our own controls: a hairline and one button. no fullscreen, no PiP. */
-.player video::-webkit-media-controls{display:none !important}
-.vctl{
-  position:absolute; left:0; right:0; bottom:0; z-index:3;
-  display:flex; align-items:center; gap:.6rem; padding:.6rem .7rem;
-  background:linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0));
-  opacity:0; transition:opacity .25s;
-}
-.player:hover .vctl,.player.paused .vctl{opacity:1}
-.pp{
-  width:26px; height:26px; flex:none; border:0; padding:0; cursor:pointer;
-  background:none; display:grid; place-items:center;
-}
-.pp svg{width:15px; height:15px; fill:#fff}
-.bar{position:relative; flex:1; height:2px; background:rgba(255,255,255,.28); cursor:pointer}
-.bar i{position:absolute; inset:0 auto 0 0; width:0; background:var(--mail); display:block}
-.vtime{font-size:10px; color:rgba(255,255,255,.75); font-variant-numeric:tabular-nums; flex:none}
-
-/* ---------- photography ---------- */
-/* first row: a real grid so the four align top and bottom.
-   all four are 2:3 portraits, so object-fit crops nothing. */
-.gallery-row{
-  display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; margin-bottom:.5rem;
-  width:min(62rem, calc(100vw - 2 * var(--pad)));
-  position:relative; left:50%; transform:translateX(-50%);
-}
-.gallery-row .shot{margin:0}
-.gallery-row .shot img{width:100%; height:100%; aspect-ratio:2/3; object-fit:cover}
-@media (max-width:1000px){.gallery-row{grid-template-columns:repeat(2,1fr)}}
-
-.gallery{
-  columns:4; column-gap:.5rem;
-  /* break out of the 46rem text column so the photos can be bigger,
-     while the intro above keeps the narrow measure */
-  width:min(62rem, calc(100vw - 2 * var(--pad)));
-  position:relative; left:50%; transform:translateX(-50%);
-}
-@media (max-width:1000px){.gallery{columns:3}}
-@media (max-width:700px){.gallery{columns:2}}
-.shot{display:block; margin-bottom:.5rem; break-inside:avoid; cursor:zoom-in}
-.shot img{width:100%; transition:opacity .35s}
-.shot:hover img{opacity:.88}
-#lb{position:fixed; inset:0; z-index:10000; background:rgba(8,8,8,.985); display:none;
-  align-items:center; justify-content:center; padding:clamp(1rem,4vw,3rem)}
-#lb.on{display:flex}
-#lb img{max-width:100%; max-height:86vh; object-fit:contain}
-#lb .ctl{position:absolute; font-size:11px; color:#8a8a84; background:none; border:0; cursor:pointer; padding:.75rem}
-#lb .ctl:hover{color:#fff}
-#lb .x{top:1rem; right:1rem} #lb .p{left:1rem; top:50%} #lb .n{right:1rem; top:50%}
-
 /* ---------- form ---------- */
-.form{display:grid; gap:1.1rem; max-width:34rem}
+.form{display:grid; gap:1.35rem}
 .f2{display:grid; grid-template-columns:1fr 1fr; gap:1.1rem}
 @media (max-width:520px){.f2{grid-template-columns:1fr}}
 .field label{font-size:11px; color:var(--faint); display:block; margin-bottom:.45rem}
@@ -381,11 +325,13 @@ h1{font-size:28px; font-weight:700; color:var(--ink); letter-spacing:-.7px; line
   color:var(--ink); font-family:var(--sans); font-size:15px; padding:.45rem 0; transition:border-color .2s}
 .field textarea{resize:vertical; min-height:5.5rem; line-height:1.6}
 .field input:focus,.field select:focus,.field textarea:focus{outline:0; border-bottom-color:var(--ink)}
-.field select{-webkit-appearance:none; appearance:none; cursor:pointer}
+.field select{-webkit-appearance:none; appearance:none; cursor:pointer; padding-right:1.5rem}
+.pick{position:relative}
+.pick::after{content:""; position:absolute; right:5px; bottom:1.05em; width:6px; height:6px; border:solid var(--faint); border-width:0 1.5px 1.5px 0; transform:rotate(45deg); pointer-events:none}
 .submit{justify-self:start; background:none; border:1px solid var(--line); border-radius:2px; cursor:pointer;
   color:var(--ink); font-size:13px; font-weight:500;
-  padding:.55rem 1.1rem; transition:border-color .2s,text-shadow .3s}
-.submit:hover{border-color:var(--muted); text-shadow:0 0 14px var(--glow)}
+  padding:.55rem 1.1rem; transition:border-color .2s}
+.submit:hover{border-color:var(--muted); }
 .submit[disabled]{opacity:.4; cursor:wait}
 /* spam trap: off-screen, so people never see it but form-filling bots do */
 .trap{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
@@ -396,133 +342,139 @@ h1{font-size:28px; font-weight:700; color:var(--ink); letter-spacing:-.7px; line
 .or a:hover{color:var(--mail); border-bottom-color:var(--mail)}
 
 /* ---------- footer ---------- */
-.site-foot{margin-top:clamp(3rem,9vw,5rem); border-top:1px solid var(--line)}
-.foot-in{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:1.25rem;
-  padding:1.75rem 0 3rem}
-.soc a{font-size:13px; color:var(--faint); text-decoration:none; transition:text-shadow .3s}
-.soc a:hover{color:var(--ink); text-shadow:0 0 14px var(--glow)}
-.foot-social{grid-column:2; justify-self:center; display:flex; flex-direction:column;
-  align-items:center; gap:.35rem; text-align:center}
+.site-foot{position:relative; z-index:1; flex:none; border-top:1px solid var(--line); background:var(--bg)}
+.foot-in{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:1.25rem; padding:1.35rem 0 1.6rem}
 .soc{display:flex; gap:1.1rem}
-.mail{font-size:13px; color:var(--mail); text-decoration:none; transition:opacity .2s}
+.soc a{font-size:13px; color:var(--faint); transition:color .2s}
+.soc a:hover{color:var(--ink); }
+.mail{font-size:13px; color:var(--mail); transition:opacity .2s}
 .mail:hover{opacity:.75}
-.cup{grid-column:3; justify-self:end}
-@media (max-width:640px){
-  .foot-in{grid-template-columns:1fr; justify-items:center; gap:1.5rem; text-align:center}
-  .foot-social,.cup{grid-column:1; justify-self:center}
-}
-
-/* ---------- the doodles ---------- */
-.tk{overflow:visible; color:var(--ink); flex:none}
-.tk.cup{color:var(--muted)}   /* must come after .tk or the ink colour wins */
-.st{opacity:0; animation:steam 4s ease-out infinite}
-.st2{animation-delay:1.33s} .st3{animation-delay:2.66s}
-@keyframes steam{0%{opacity:0;transform:translate(0,0) scale(.7)}
-  20%{opacity:.85} 100%{opacity:0;transform:translate(-1.5px,-7px) scale(1.3)}}
-
-.next{display:inline-flex; align-items:baseline; gap:.35rem; text-decoration:none; font-size:13px; font-weight:500; color:var(--ink)}
-.next span{color:var(--faint); transition:transform .2s}
-.next:hover{text-shadow:0 0 14px var(--glow)}
-.next:hover span{transform:translate(2px,-2px)}
-figure{margin:0}
-figcaption{font-size:11px; color:var(--faint); margin-top:.5rem}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
-
-/* ---------- the square on /about ---------- */
-/* a video that should read as a photograph: no chrome, no caption, no
-   hover state. it floats so the opening lines sit beside it and the rest
-   of the page reclaims the full measure underneath. */
-/* the square and the age counter travel together, floated as one block so
-   the opening lines sit beside them and the rest reclaims the full measure. */
-.me-block{float:right; width:230px; margin:.35rem 0 1.2rem 2rem}
-.me-vid{
-  display:block; width:230px; height:230px; object-fit:cover;
-  background:var(--raise);
-}
-/* a VHS-ish readout: VT323 is a CRT terminal face, and it is the only place
-   on the site that is not Inter. grey, never white -- it is a detail, not a line. */
-.age-live{
-  margin:.45rem 0 0; font-family:'VT323',ui-monospace,monospace;
-  font-size:18px; line-height:1; letter-spacing:.6px;
-  color:var(--faint); font-variant-numeric:tabular-nums;
-}
-@media (max-width:600px){
-  .me-block{float:none; width:100%; margin:0 0 1.6rem}
-  .me-vid{width:100%; height:auto; aspect-ratio:1/1}
-}
+/* ---------- the coffee: pixels, like everyone else down here (site.js) ---------- */
+.cup{justify-self:end; line-height:0; color:var(--ink); opacity:.5; transition:opacity .3s ease}
+.cup:hover{opacity:.85}
+.cup svg{display:block}
+.steam{visibility:hidden; animation:steam 1.6s step-end infinite}
+.steam:nth-of-type(2){animation-delay:.4s} .steam:nth-of-type(3){animation-delay:.8s} .steam:nth-of-type(4){animation-delay:1.2s}
+@keyframes steam{0%{visibility:visible}25%,100%{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.steam:first-of-type{visibility:visible}}
 
 /* ---------- the fable on the footer rule (homepage) ---------- */
 /* the tortoise crosses the line; the hare oversleeps and gets removed.
    inert unless a .fable element is present, so other pages ignore it. */
 .site-foot{position:relative}
 .fable{position:absolute; left:0; right:0; top:0; height:0;
-  max-width:var(--col); margin:0 auto; padding-inline:var(--pad); pointer-events:none}
+  pointer-events:none}
 .pin{position:absolute; left:0; bottom:0; line-height:0; display:block;
   color:var(--ink); opacity:.5; transition:opacity .3s ease}
 .fable:hover .pin{opacity:.85}
+.fable:not([data-scene]) .pin{opacity:.36} .fable:not([data-scene]):hover .pin{opacity:.6}      /* the race is the quietest thing on the page */
 .pin svg{display:block}
 .flag-end{left:auto; right:40px}
 .hare{pointer-events:auto; cursor:pointer}
-.zzz{transition:opacity .4s ease; bottom:17px}
+.zzz{bottom:12px}
 .zzz svg{position:absolute; bottom:0; left:0; opacity:0;
-  animation:drift 3.2s ease-out infinite}
-.zzz svg:nth-child(2){animation-delay:1.05s}
-.zzz svg:nth-child(3){animation-delay:2.1s}
+  animation:drift 4.4s steps(5,end) infinite}
+.zzz svg:nth-child(2){animation-delay:2.2s}
 @keyframes drift{
   0%  {opacity:0; transform:translate(0,-100%)}
   20% {opacity:.9}
   100%{opacity:0; transform:translate(10px,-300%)}
 }
 @media (prefers-reduced-motion:reduce){.zzz svg{animation:none; opacity:.7}}
-/* ==========================================================================
-   touch targets
-   The type on this site is deliberately small, so rather than enlarging
-   anything, the TAP AREA is grown behind it with an invisible ::after. The
-   design is untouched; a 20px link simply gains a 44px reach. All of it is
-   scoped to touch pointers, so a mouse still gets the original hit boxes.
-   ========================================================================== */
-@media (hover:none), (pointer:coarse){
-
-  /* the one thing that cannot be faked: iOS zooms the page when it focuses
-     an input under 16px, and the layout does not always come back. */
-  .field input,.field select,.field textarea{font-size:16px; padding:.78rem 0}
-
-  .submit{min-height:44px; padding-inline:1.3rem}
-
-  /* height-only reach for inline links -- widening them would let adjacent
-     targets overlap and steal each other's taps */
-  .site-nav a, .soc a, .mail, .next, .or a, .ch-head{position:relative}
-  .site-nav a::after, .soc a::after, .mail::after, .next::after, .or a::after,
-  .ch-head::after{
-    content:''; position:absolute; left:0; right:0; top:50%;
-    height:44px; transform:translateY(-50%);
-  }
-  /* when the nav wraps (320px and below) the two lines' 44px reaches would
-     overlap by a pixel, so a tap near the boundary hits the wrong link.
-     measured: 1.5rem left them 43px apart; this clears it. */
-  .site-nav{row-gap:1.75rem}
-
-  /* square controls: reach out in both directions from the centre.
-     .play and .hare are already absolutely positioned -- forcing relative
-     on them tore them out of place, so only .pp needs establishing here. */
-  .pp{position:relative}
-  .mark::after, .tog::after, .pp::after, .hare::after{
-    content:''; position:absolute; left:50%; top:50%;
-    width:44px; height:44px; min-width:44px; transform:translate(-50%,-50%);
-  }
-
-  /* the scrubber is 2px tall; the bar stays 2px, the reach does not */
-  .bar{position:relative}
-  .bar::after{content:''; position:absolute; left:0; right:0; top:50%;
-    height:28px; transform:translateY(-50%)}
-
-  #lb .ctl{min-width:44px; min-height:44px; padding:1rem}
-}
 
 /* ---------- a small tayyab on the other footers (guy.js) ---------- */
 .fable[data-scene] .pin{transform-origin:50% 100%}
+.fable .near{opacity:.92}      /* when he is up on the form, or waving at you */
 .fable .red{opacity:1}
 .fable .clip{transition:opacity .25s ease}
 .fable .burst{color:var(--ink); opacity:1; transition:none}
 .fable .rec{opacity:1; transition:none; animation:blink 1.6s ease-in-out infinite}
 .fable .rec[style*="opacity: 0"]{animation:none}
+
+/* ---------- from page to page: a quick fade. the big picture is simply there, it never moves or stretches ---------- */
+@view-transition{navigation:auto}
+.site-head{view-transition-name:head}
+::view-transition-group(still),::view-transition-new(still){animation:none} ::view-transition-old(still){display:none}
+::view-transition-group(frame){animation-duration:.5s; animation-timing-function:cubic-bezier(.22,.8,.2,1)}
+::view-transition-old(frame),::view-transition-new(frame){height:100%; width:100%; object-fit:cover; animation-duration:.22s}
+::view-transition-group(words){animation-duration:.5s; animation-timing-function:cubic-bezier(.22,.8,.2,1)}
+::view-transition-old(words),::view-transition-new(words){height:auto; width:auto; animation-duration:.25s} ::view-transition-new(words){animation-delay:.2s; animation-fill-mode:both}
+/* what is growing goes over the dark, not under it */
+.growing::view-transition-group(viewer){z-index:1} .growing::view-transition-group(frame),.growing::view-transition-group(words){z-index:2}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+::view-transition-old(head),::view-transition-new(head){animation-duration:.12s}
+
+@media (max-width:1180px){.site-nav{gap:1.15rem} .site-nav a{font-size:14px}}
+@media (max-width:1020px){
+  .site-head{display:flex; gap:1.75rem} .head-right{margin-left:auto} .clock{display:none}
+  .say{grid-template-columns:minmax(0,1fr); align-items:start} .says{align-items:start} .say .film{max-width:11rem; width:100%}
+}
+/* ---------- phones: the menu gets its own line, and stays when you scroll ---------- */
+@media (max-width:760px){
+  :root{--top:114px}
+  .site-head{flex-wrap:wrap; padding:20px 0 0; gap:0 1.25rem; align-content:flex-start}
+  .site-head>.mark,.site-head>.head-right{height:42px} .clock{display:block}
+  .site-nav{order:3; width:100%; height:46px; margin-top:6px; align-items:center; gap:0; justify-content:space-between; max-width:26rem}
+  .site-nav a{padding-block:11px; font-size:clamp(10.5px,3.4vw,14px)}
+  /* one big, two small under it */
+  .wide{padding-block:1.1rem 4rem} .wide>*+*{margin-top:2.4rem}
+  .wide>.ch+.ch{margin-top:2.2rem} .wide>.part-of,.wide>.others,.wide>.end{margin-top:3.6rem}
+  .wide>.ch,.part-of,.spread,.edit .end{display:block} .tag{padding:0; margin-bottom:.7rem}
+  .wide .who{flex-wrap:nowrap} .title{display:none}
+  .wide .set{grid-template-columns:repeat(2,minmax(0,1fr))} .set:not(.four) .vid:first-child{grid-column:1/-1}
+  .wide .set.four{grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:1.4rem}
+  .faces{grid-template-columns:repeat(auto-fill,minmax(6.2rem,1fr)); gap:1.5rem var(--g)} .faces a>img{width:64px; height:64px}
+  .beside{padding:1.1rem 0 0}
+  .says{grid-template-columns:minmax(0,1fr); gap:1.6rem} .say{grid-template-columns:42% minmax(0,1fr); align-items:end; gap:1rem} .say .film{max-width:none}
+  .logos{justify-content:flex-start; gap:1.2rem 2rem} .logos img{height:calc(var(--h) * .86)}
+  .wall{--h:62cqw}
+  /* home: me on top, kept short so all five ways in are on the first screen. they are the menu here */
+  .home .site-head{height:68px}
+  .me{order:-1; align-self:flex-start; padding:0} .me img{height:min(36svh,120vw); min-height:0} .me figcaption{margin-top:.5rem}
+  /* a page with one picture: it goes on top, and the words under it */
+  body .sheet{display:flex; flex-direction:column}
+  body .stage{order:-1; top:0; z-index:4; background:var(--bg); height:min(56.25vw + 1.6rem, 55svh); margin-inline:calc(-1 * var(--pad)); padding-inline:var(--pad); justify-items:start; align-items:start; flex:none; transition:height .45s cubic-bezier(.22,.8,.2,1)}
+  body .stage::after{content:""; position:absolute; left:0; right:0; top:100%; height:28px; background:linear-gradient(var(--bg),transparent); pointer-events:none}
+  .frame{--w:min(100cqw, 100cqw * sqrt(var(--r) * .5625) * var(--grow,1), (100cqh - 2.4rem) * var(--r)); margin-top:.35rem}
+  .cap{margin-top:.5rem}
+  .wall3{gap:4px} .voice{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .room i{width:19px; height:19px; margin:-9.5px} .sound{left:8px; bottom:12px; padding:.4rem .65rem .4rem .55rem; font-size:12px}
+  body .words{padding:2.6rem 0 5rem}
+  .home .words{align-self:auto; padding:1.2rem 0 4rem} .home .lead{font-size:18px} .rows{margin-top:.9rem} .row{grid-template-columns:6.9rem minmax(0,1fr) auto; padding:.7rem 0}
+  .still .sheet{justify-content:center}
+  .still .stage{order:-1; flex:none; justify-items:start; align-items:start; height:min(var(--tall,49svh), (100vw - 2 * var(--pad)) / var(--r0,.6) + 2.6rem); min-height:0; --grow:2}
+  .still .words{align-self:auto; max-width:none; padding-block:1.4rem 5rem}
+  .onward{margin-top:2rem} body .words:has(.onward){padding-bottom:3.5rem}
+}
+@media (max-width:520px){
+  .foot-in{grid-template-columns:1fr; justify-items:center; gap:1.1rem; text-align:center; padding:1.6rem 0 2.2rem}
+  .cup{justify-self:center}
+}
+/* a phone on its side, or a very short window: the header gets slimmer */
+@media (max-height:560px) and (min-width:761px){
+  :root{--top:58px}
+  .stage{height:calc(100svh - var(--top) - 1rem)}
+  .still .stage{height:calc(100svh - var(--top) - .75rem); min-height:0; justify-items:end; align-items:start}
+  .still .frame{--w:min(100cqw, (100cqh - 2.2rem) * var(--r))} .still .frame:has(.cap:empty){--w:min(100cqw, 100cqh * var(--r))}
+  .viewer .plays{width:min(100vw - 10rem, (100svh - 5rem) * var(--r))} .talk{--h:calc(100svh - 2.4rem)}
+}
+/* the smaller phones on their side: the picture goes beside the words, not on a row of its own */
+@media (max-width:760px) and (min-width:560px) and (max-height:480px){
+  .still .sheet{display:grid; align-items:start} .still .words{padding:.35rem 1rem 4rem 0}
+  .still .stage{order:0; margin:0; padding:0; background:none; justify-items:end; height:min(100svh - 1rem, (50vw - var(--pad) - var(--g) / 2) / var(--r0,.6) + 2.4rem)}
+  .still .stage::after{display:none} .still .frame{margin-top:0}
+}
+/* a thumb needs more room than a mouse. the type stays small, the reach grows */
+@media (hover:none),(pointer:coarse){
+  .field input,.field select,.field textarea{font-size:16px; padding:.78rem 0}
+  .submit{min-height:44px; padding-inline:1.3rem}
+  .site-nav a,.soc a,.mail,.next,.or a,.who,.big{position:relative}
+  .onward{position:relative}
+  .onward::after,.site-nav a::after,.soc a::after,.mail::after,.next::after,.or a::after,.who::after{content:""; position:absolute; left:0; right:0; top:50%; height:44px; transform:translateY(-50%)}
+  .mark::after,.tog::after,.hare::after{content:""; position:absolute; left:50%; top:50%; width:44px; height:44px; transform:translate(-50%,-50%)}
+  .ch .it,.line .it{padding-block:.62rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important; transition:none!important}
+  @view-transition{navigation:none}
+}

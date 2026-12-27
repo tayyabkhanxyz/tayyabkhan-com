@@ -1,145 +1,140 @@
-/* the hare and the tortoise on the footer rule -- homepage only. */
-/* pixel sprites, authored as ascii maps so the art stays editable.
-   '#' is a filled pixel. every sprite renders to an <svg> of square rects
-   at PIXEL css px each, filled with currentColor -- so they flip with the
-   theme and stay crisp at any zoom. */
-window.SPRITES = (function () {
-  var PIXEL = 2;
+/* the hare and the tortoise on the footer rule. homepage only.
 
+   the tortoise never stops. the hare sleeps, wakes when it is about to be overtaken, hops ahead
+   and sleeps again, until the finish, where it oversleeps once too often and the tortoise settles
+   it with a glove.
+
+   everything is an ascii map of 2px pixels in the page's own ink, drawn small and faint on purpose:
+   it is there to be found, not to be looked at first. it runs at five and a half frames a second and
+   only ever moves by whole pixels, like an old handheld game. */
+(function () {
+  'use strict';
   var maps = {
-    // ---- tortoise, two-frame plod (facing right).
-    //      the gaps inside the dome are shell segments -- without them it
-    //      renders as a featureless blob at this size.
-    tortoiseA: [
-      '...#####.....',
-      '..#######....',
-      '.#########...',
-      '.#.##.##.#...',
-      '.#########...',
-      '.########.###',
-      '.##...##.....'
+    walkA: [
+      '...###......',
+      '..#.#.#..##.',
+      '.##.#.##.###',
+      '.##########.',
+      '..##..##....'
     ],
-    tortoiseB: [
-      '...#####.....',
-      '..#######....',
-      '.#########...',
-      '.#.##.##.#...',
-      '.#########...',
-      '.########.###',
-      '..##.##......'
+    walkB: [
+      '...###...##.',
+      '..#.#.#..###',
+      '.##.#.##.#..',
+      '.##########.',
+      '...##..##...'
     ],
-    // ---- hare sitting upright, asleep. ears stay UP so it still reads
-    //      as a rabbit; the sleeping is carried by the z's, not by the pose.
-    hareSit: [
-      '.#...#.',
-      '.#...#.',
-      '.##.##.',
-      '.#####.',
-      '#######',
-      '#######',
-      '.#####.'
+    stand: [
+      '...##..',
+      '...###.',
+      '...#...',
+      '.####..',
+      '##.####',
+      '##.##..',
+      '.####..',
+      '..#.#..'
     ],
-    // ---- hare running, two frames (facing right) ----
-    hareRunA: [
-      '......#..#',
-      '.....##.##',
-      '......####',
-      '.#########',
-      '.########.',
-      '#..##..##.'
+    punch: [
+      '...##.....',
+      '...###....',
+      '...#......',
+      '.####...##',
+      '##.#######',
+      '##.##...##',
+      '.####.....',
+      '..#.#.....'
     ],
-    hareRunB: [
-      '......#..#',
-      '.....##.##',
-      '......####',
-      '.#########',
-      '.########.',
-      '.##..##...'
+    sleepA: [
+      '.###.....',
+      '...#####.',
+      '.###.####',
+      '#####..##',
+      '.########'
     ],
-    // ---- hare mid-punch, turned to face back down the track. the fist
-    //      is a detached block so it still reads as a punch at 2px pixels.
-    harePunch: [
-      '...#...#.',
-      '...#...#.',
-      '...##.##.',
-      '....###..',
-      '##.######',
-      '...######',
-      '...######',
-      '....####.'
+    sleepB: [
+      '.........',
+      '.###.....',
+      '...#####.',
+      '.####..##',
+      '#########'
     ],
-    // ---- tortoise mid-kick: same silhouette, still facing the flag,
-    //      one hind leg thrown out behind it.
-    tortoiseKick: [
-      '....#####....',
-      '...#######...',
-      '..#########..',
-      '..#.##.##.#..',
-      '..#########..',
-      '##.#######.##',
-      '..##...##....'
+    alert: [
+      '...#.#.',
+      '...#.#.',
+      '...####',
+      '...#.##',
+      '.####..',
+      '#####..',
+      '.#.##..'
     ],
-    // ---- hare awake and upright, having just worked out what happened ----
-    hareAlert: [
-      '.#...#.',
-      '.#...#.',
-      '.##.##.',
-      '..###..',
-      '.#####.',
-      '#######',
-      '#######',
-      '.#.#.#.'
+    runA: [
+      '..###....',
+      '....####.',
+      '.######.#',
+      '########.',
+      '#.....##.'
     ],
-    // ---- the tortoise rears up and settles this properly.
-    //      facing LEFT. taller than the walking sprite on purpose: it is
-    //      meant to be a moment, and the extra height sells standing up.
-    tortoiseStand: [
-      '....###.....',
-      '...#####....',
-      '....###.....',
-      '.....##.....',
-      '....######..',
-      '...###.####.',
-      '...###.####.',
-      '...###.####.',
-      '....######..',
-      '.....#..#...',
-      '....##..##..'
+    runB: [
+      '..###....',
+      '....####.',
+      '.######.#',
+      '.#######.',
+      '..##.#...'
     ],
-    tortoisePunch: [
-      '....###.....',
-      '...#####....',
-      '....###.....',
-      '.....##.....',
-      '....######..',
-      '...###.####.',
-      '##.###.####.',
-      '############',
-      '##.###.####.',
-      '....######..',
-      '.....#..#...',
-      '....##..##..'
+    fallA: [
+      '.##.....#',
+      '.########',
+      '#.######.',
+      '.####....',
+      '....###..'
     ],
-    // ---- flags: plain pennant to start, chequered to finish ----
+    fallB: [
+      '##...',
+      '.##..',
+      '.##.#',
+      '.##.#',
+      '.####',
+      '.###.',
+      '####.',
+      '##.#.',
+      '..#..'
+    ],
     flagStart: [
-      '#####...',
-      '#######.',
-      '#####...',
-      '#.......',
-      '#.......',
-      '#.......',
-      '#.......',
-      '#.......'
+      '####.',
+      '#####',
+      '####.',
+      '#....',
+      '#....',
+      '#....'
     ],
     flagEnd: [
-      '#.##.##.',
-      '#.##.##.',
-      '#####.##',
-      '#.##.##.',
-      '#.......',
-      '#.......',
-      '#.......',
-      '#.......'
+      '#.#.#.',
+      '##.#.#',
+      '#.#.#.',
+      '#.....',
+      '#.....',
+      '#.....'
+    ],
+    flagWave: [
+      '##.#.#',
+      '#.#.#.',
+      '##.#.#',
+      '#.....',
+      '#.....',
+      '#.....'
+    ],
+    star: [
+      '#.#.#',
+      '.....',
+      '#...#',
+      '.....',
+      '#.#.#'
+    ],
+    bang: [
+      '#',
+      '#',
+      '.',
+      '#'
     ],
     zed: [
       '###',
@@ -148,213 +143,110 @@ window.SPRITES = (function () {
       '###'
     ]
   };
+  var P = 2;
 
-  function render(name, pixel, flip) {
-    var m = maps[name], p = pixel || PIXEL;
-    if (flip) m = m.map(function (row) { return row.split('').reverse().join(''); });
-    var w = m[0].length, h = m.length, out = '';
-    for (var y = 0; y < h; y++) {
-      for (var x = 0; x < m[y].length; x++) {
-        if (m[y][x] === '.') continue;
-        out += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
-      }
-    }
-    return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + (w * p) + '" height="' + (h * p) +
-           '" shape-rendering="crispEdges" fill="currentColor">' + out + '</svg>';
+  function svg(name, flip) {
+    var out = '', m = maps[name], w = Math.max.apply(null, m.map(function (r) { return r.length; }));
+    m.forEach(function (row, y) {
+      for (var x = 0; x < row.length; x++) if (row[x] !== '.')
+        out += '<rect x="' + (flip ? w - 1 - x : x) + '" y="' + y + '" width="1" height="1"' + '/>';
+    });
+    return '<svg viewBox="0 0 ' + w + ' ' + m.length + '" width="' + w * P + '" height="' + m.length * P + '" shape-rendering="crispEdges" fill="currentColor">' + out + '</svg>';
   }
 
-  return { maps: maps, render: render, PIXEL: PIXEL };
-})();
-
-/* the hare and the tortoise, on the footer rule.
-   the tortoise never stops. the hare sleeps, wakes when overtaken, hops
-   ahead, sleeps again -- until the finish, where it oversleeps once too
-   often and the tortoise settles it with a glove. */
-(function () {
-  var S = window.SPRITES;
-
   document.addEventListener('DOMContentLoaded', function () {
-    var box = document.querySelector('.fable');
+    var box = document.querySelector('.fable:not([data-scene])');
     if (!box) return;
 
-    var tort = box.querySelector('.tortoise');
-    var hare = box.querySelector('.hare');
-    var zzz  = box.querySelector('.zzz');
-    box.querySelector('.flag-start').innerHTML = S.render('flagStart');
-    box.querySelector('.flag-end').innerHTML   = S.render('flagEnd');
-    zzz.innerHTML = S.render('zed', 2) + S.render('zed', 2) + S.render('zed', 2);
+    function pin(el) {
+      if (typeof el === 'string') { var made = document.createElement('span'); made.className = 'pin ' + el; box.appendChild(made); el = made; }
+      var was = '', at = '';
+      return {
+        el: el,
+        draw: function (name, x, y, flip) {
+          var key = name + (flip ? '<' : ''), to = 'translate(' + Math.round(x / P) * P + 'px,' + -Math.round((y || 0) / P) * P + 'px)';
+          if (key !== was) { was = key; el.innerHTML = svg(name, flip); }
+          if (to !== at) { at = to; el.style.transform = to; }
+          el.style.visibility = '';
+        },
+        hide: function () { el.style.visibility = 'hidden'; }
+      };
+    }
+    var tort = pin(box.querySelector('.tortoise')), hare = pin(box.querySelector('.hare')), zzz = box.querySelector('.zzz');
+    var star = pin('star'), bang = pin('bang'), flag = box.querySelector('.flag-end'), wind = null;
+    box.querySelector('.flag-start').innerHTML = svg('flagStart');
+    zzz.innerHTML = svg('zed') + svg('zed');
 
-    var TORT = 1.90, HARE = 15;  // percent of track per second -- a 60s lap
-    var HARE_CAP = 86;           // the hare settles here and sleeps through it
-    var LEAD     = 5;            // how far past it the tortoise gets first
-    // where the tortoise stops is derived from the flag's real position, not
-    // a fixed percentage -- the track is narrower on a phone, so a constant
-    // would either leave it short of the line or shove it off the page.
-    function finishT() {
-      var pole = box.clientWidth - 40 - 16;   // finish flag's left edge
-      return (pole + 22 - 18) / span() * 100; // fully clear of the flag
+    // places are a percentage of the track, so the race takes as long on a phone as on a desk.
+    // distances between the two of them are pixels, because they are as big on both.
+    var TICK = 180, TORT = 2.4, HARE = 11, FROM = 18;                        // percent a second, and where the start is
+    var track = function () { return Math.max(box.clientWidth - 74, 60); };       // up to the finishing pole
+    var px = function (n) { return n / track() * 100; };
+    var near = function () { return Math.max(7, px(34)); };      // this close and the hare hears it
+    var arm = function () { return px(28); };                    // an arm's length past the hare
+    var bed = function () { return Math.min(86, 100 - px(28) - arm()); };         // where the hare sleeps through it
+    var home = function () { return 100 + px(32); };             // clear of the flag
+
+    // the confrontation, in order. each beat holds for so many frames
+    var NEXT = { wake: ['turn', 5], turn: ['rear', 2], rear: ['hit', 3], hit: ['fly', 2], fly: ['nod', 14], nod: ['off', 4], off: ['walk', 2] };
+    var t, h, mode, since, runTo, foot = 0, stood = 0;
+    function reset(joining) {
+      // the first time round the race is already on: the hare wakes within three seconds and
+      // the glove comes out at about twenty. after that, full laps.
+      h = joining ? bed() - 38 + near() + arm() : 42; t = joining ? h - near() - 6.5 : 0; mode = 'race'; runTo = 0; since = 0;
+    }
+    function wake(far) { if (mode === 'race' && h < bed()) runTo = Math.min(bed(), Math.max(h, t + near()) + far); }
+    hare.el.addEventListener('click', function () { wake(14); });
+
+    // n is the frame we are on
+    function paint(n) {
+      var w = track(), tx = Math.round((FROM + t / 100 * w) / P) * P, hx = FROM + h / 100 * w, on = n - since;
+      var asleep = mode === 'race' && !runTo;
+      if (Math.abs(tx - stood) >= 4) { foot ^= 1; stood = tx; }                                  // the feet keep time with the ground
+
+      if (mode === 'turn') tort.draw('walkA', tx, 0, true);
+      else if (mode === 'rear') tort.draw('stand', tx + (on > 1 ? 4 : 0), 0, true);               // it leans back first
+      else if (mode === 'hit' || (mode === 'fly' && on < 3)) tort.draw('punch', tx - 8, 0, true);
+      else if (mode === 'fly' || mode === 'nod') tort.draw('stand', tx, mode === 'nod' && on % 2 ? P : 0, true);
+      else tort.draw(foot ? 'walkB' : 'walkA', tx, 0);
+
+      if (runTo) hare.draw(n % 2 ? 'runA' : 'runB', hx, n % 2 ? 4 : 0);
+      else if (asleep) hare.draw(Math.floor(n / 6) % 2 ? 'sleepB' : 'sleepA', hx, 0);
+      else if (mode === 'wake' || mode === 'turn' || mode === 'rear') hare.draw('alert', hx, 0);
+      else if (mode === 'hit') hare.draw('alert', hx - 4, 0);
+      else if (mode === 'fly' && on < 7) hare.draw(['fallB', 'fallA', 'runA'][on % 3], hx - 14 - on * 14, [10, 16, 10, 0, 6, 2, 0][on]);     // over it goes, one small bounce
+      else if (mode === 'fly' && on % 2) hare.draw('fallA', hx - 98, 0);                          // and it blinks out, the way they used to
+      else hare.hide();
+
+      if (mode === 'hit') star.draw('star', hx + 10, 4); else star.hide();
+      if (mode === 'wake') bang.draw('bang', hx + 18, 14); else bang.hide();
+      zzz.style.visibility = asleep ? '' : 'hidden';
+      if (asleep) zzz.style.transform = 'translateX(' + Math.round((hx + 16) / P) * P + 'px)';
+      var blow = mode === 'walk' || mode === 'won' ? tx > box.clientWidth - 150 && Math.floor(n / 2) % 2 : 0;
+      if (blow !== wind) { wind = blow; flag.innerHTML = svg(blow ? 'flagWave' : 'flagEnd'); }
     }
 
-    // the whole confrontation, in order. each beat holds for its own ms.
-    var BEATS = {
-      wake:  520,   // the hare works out what has happened
-      turn:  260,   // tortoise comes about
-      rear:  320,   // up onto two legs
-      punch: 220,   // glove out
-      fly:   820,   // hare leaves the premises
-      drop:  280,   // back down onto four
-      about: 240    // and turns to face the flag again
-    };
-
-    var t, h, mode, awake, wakeUntil, phaseAt, flyFrom, frameT, frameH, lastStep;
-
-    function reset() {
-      t = 0; h = 42; mode = 'race'; awake = false;
-      wakeUntil = 0; phaseAt = 0; flyFrom = 0;
-      frameT = 0; frameH = 0; lastStep = 0;
-      // .pin carries a .3s opacity transition, so clearing the inline value
-      // would fade the hare in while the tortoise snaps back -- and the z's
-      // would be hanging over an empty track for those frames. suppress the
-      // transition for one frame so the whole scene resets together.
-      hare.style.transition = 'none';
-      hare.style.opacity = ''; hare.style.transform = '';
-      void hare.offsetWidth;
-      hare.style.transition = '';
-      var s = hare.querySelector('svg'); if (s) s.style.transform = '';
-    }
-    reset();
-
-    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-    var still = calm && calm.matches;
-
-    // the flags sit at the very edges (left:0 / right:0), each 16px wide.
-    // 100% is defined as the tortoise's left edge reaching the finish pole,
-    // so it can then walk PAST it rather than stopping short of the flag.
-    function span() {
-      // start flag hugs the left edge; the finish flag is inset 40px so the
-      // tortoise has somewhere to land after crossing without spilling off
-      // the page. 100% puts its left edge level with the finish pole.
-      return Math.max(box.clientWidth - 74, 60);
-    }
-
-    var walk = function () { return frameT ? 'tortoiseB' : 'tortoiseA'; };
-
-    function poses() {
-      switch (mode) {
-        case 'turn':  return { t: walk(), tf: 1, h: 'hareAlert' };
-        case 'rear':  return { t: 'tortoiseStand', tf: 0, h: 'hareAlert' };
-        case 'punch': return { t: 'tortoisePunch', tf: 0, h: 'hareAlert' };
-        case 'fly':   return { t: 'tortoisePunch', tf: 0, h: 'hareAlert' };
-        case 'gone':
-        case 'drop':  return { t: 'tortoiseStand', tf: 0, h: 'hareSit' };
-        case 'about': return { t: walk(), tf: 1, h: 'hareSit' };
-        case 'home':
-        case 'won':   return { t: walk(), tf: 0, h: 'hareSit' };
-        case 'wake':  return { t: walk(), tf: 0, h: 'hareAlert' };
-        default:
-          return { t: walk(), tf: 0,
-                   h: awake ? (frameH ? 'hareRunB' : 'hareRunA') : 'hareSit' };
-      }
-    }
-
-    function paint() {
-      var w = span(), p = poses();
-      tort.style.transform = 'translateX(' + (18 + t / 100 * w) + 'px)';
-      if (mode !== 'fly' && mode !== 'gone') {
-        hare.style.transform = 'translateX(' + (18 + h / 100 * w) + 'px)';
-        zzz.style.transform  = 'translateX(' + (18 + h / 100 * w + 12) + 'px)';
-      }
-      tort.innerHTML = S.render(p.t, 2, p.tf);
-      hare.innerHTML = S.render(p.h, 2, 0);
-      zzz.style.opacity = (mode === 'race' && !awake) ? '1' : '0';
-    }
-
-    function wake(ms) {
-      if (mode !== 'race') return;
-      awake = true;
-      wakeUntil = performance.now() + (ms || 900);
-    }
-    hare.addEventListener('click', function () { wake(1000); });
-
-    function after(name, now, next) {
-      if (now - phaseAt > BEATS[name]) { mode = next; phaseAt = now; return true; }
-      return false;
-    }
-
-    var last = performance.now();
-    function step(now) {
-      var dt = Math.min((now - last) / 1000, 0.1);
-      last = now;
-      var flying = null;
-
+    function step(n) {
+      var dt = TICK / 1000;
       if (mode === 'race') {
         t += TORT * dt;
-        if (awake) {
-          h += HARE * dt;
-          if (h > HARE_CAP) h = HARE_CAP;
-          if (now > wakeUntil) awake = false;
-        } else if (t > h - 7 && h < HARE_CAP) {
-          wake(600 + Math.random() * 500);
-        }
-        if (h >= HARE_CAP && t > h + LEAD) { mode = 'wake'; awake = false; phaseAt = now; }
-
-      } else if (mode === 'wake')  { after('wake', now, 'turn');
-      } else if (mode === 'turn')  { after('turn', now, 'rear');
-      } else if (mode === 'rear')  { after('rear', now, 'punch');
-      } else if (mode === 'punch') {
-        if (after('punch', now, 'fly')) flyFrom = h;
-
-      } else if (mode === 'fly') {
-        var k = Math.min((now - phaseAt) / BEATS.fly, 1);
-        var w2 = span();
-        var x0 = 18 + flyFrom / 100 * w2;
-        // hit hard enough to leave: up and to the left, past the corner,
-        // spinning, and faded out before it would reach anything of yours.
-        // aim past the window's left edge, not just the track's, so it
-        // genuinely leaves rather than stopping in the margin. modest rise:
-        // a steep climb would sail back across the page while still visible.
-        var edge = box.getBoundingClientRect().left;
-        var x = x0 - (x0 + edge + 140) * Math.pow(k, 0.85);
-        var y = -Math.pow(k, 1.3) * 130;
-        hare.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-        hare.style.opacity = String(0.5 * Math.max(0, 1 - Math.pow(k, 4)));
-        flying = 'rotate(' + (-k * 1080) + 'deg)';
-        if (k >= 1) {
-          mode = 'gone'; phaseAt = now; flying = null;
-          hare.style.opacity = '0';
-        }
-
-      } else if (mode === 'gone')  { after('drop', now, 'about');
-      } else if (mode === 'about') { after('about', now, 'home');
-
-      } else if (mode === 'home') {
+        if (runTo) { h += HARE * dt; if (h >= runTo) { h = runTo; runTo = 0; } }
+        else if (t > h - near()) wake(8 + Math.random() * 6);
+        if (!runTo && h >= bed() && t >= h + arm()) { t = h + arm(); mode = 'wake'; since = n; }
+      } else if (mode === 'walk') {
         t += TORT * dt;
-        var end = finishT();
-        if (t >= end) { t = end; mode = 'won'; phaseAt = now; }
-
+        if (t >= home()) { t = home(); mode = 'won'; since = n; }
       } else if (mode === 'won') {
-        if (now - phaseAt > 2600) reset();
-      }
-
-      if (now - lastStep > (awake ? 110 : 320)) {
-        lastStep = now; frameT ^= 1; if (awake) frameH ^= 1;
-      }
-
-      paint();
-      if (flying) {
-        var sv = hare.querySelector('svg');
-        if (sv) sv.style.transform = flying;
-      }
-      requestAnimationFrame(step);
+        if (n - since > 16) reset();
+      } else if (n - since >= NEXT[mode][1]) { mode = NEXT[mode][0]; since = n; }
     }
 
-    paint();
-    if (!still) {
-      requestAnimationFrame(step);
-      // rAF is frozen while the document is hidden; movement is derived from
-      // elapsed time rather than frame counts, so this floor keeps it honest.
-      setInterval(function () { step(performance.now()); }, 250);
-    }
-    window.addEventListener('resize', paint);
+    var n = 0, seen = true;
+    reset(true); paint(0);
+    addEventListener('resize', function () { paint(n); });                      // the track is a different length now, even when nobody is looking
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // one slow clock, and only this one. it rests when the race is out of sight
+    if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }, { rootMargin: '40px' }).observe(box.parentNode);
+    setInterval(function () { if (seen && !document.hidden) { n++; step(n); paint(n); } }, TICK);
   });
 })();
